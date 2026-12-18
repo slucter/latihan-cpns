@@ -556,7 +556,8 @@ body.modal-open { overflow: hidden; }
 /* ====== Figur SVG ====== */
 svg.fig { max-width: 100%; height: auto; display: block; margin: 10px 0; }
 svg.fig-opt { display: block; }
-[data-theme="dark"] svg.fig, [data-theme="dark"] svg.fig-opt { background: #f7f4ee; border-radius: 10px; }
+/* gambar figural selalu memakai palet kertas (hitam di atas putih) agar "hitam/putih" di soal & pembahasan tetap benar di mode gelap */
+[data-theme="dark"] svg.fig, [data-theme="dark"] svg.fig-opt { --ink: #17142e; --card: #ffffff; --line: rgba(23, 20, 46, .2); color: #17142e; background: #f7f4ee; border-radius: 10px; }
 
 /* ====== Drill ====== */
 .drill-q { font-family: var(--display); font-size: 2.6rem; font-weight: 800; text-align: center; margin: 18px 0 10px; letter-spacing: -.03em; }
