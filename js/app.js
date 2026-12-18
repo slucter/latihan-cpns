@@ -35,9 +35,9 @@
   // ---------- Tema ----------
   function applyTheme(t) {
     document.documentElement.dataset.theme = t;
-    $("#themeBtn").textContent = t === "dark" ? "☀️ Mode terang" : "🌙 Mode gelap";
-    $("#themeBtn2").textContent = t === "dark" ? "☀️" : "🌙";
-    const m = $('meta[name="theme-color"]'); if (m) m.content = t === "dark" ? "#0f1422" : "#2b59ff";
+    $("#themeBtn").textContent = t === "dark" ? "Mode terang" : "Mode gelap";
+    $("#themeBtn2").textContent = t === "dark" ? "Terang" : "Gelap";
+    const m = $('meta[name="theme-color"]'); if (m) m.content = t === "dark" ? "#121225" : "#fff8ee";
   }
   applyTheme(store.get("theme", window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
   const toggleTheme = () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; store.set("theme", t); applyTheme(t); };
@@ -151,9 +151,9 @@
 
   // kelompok jenis soal
   const GRUP = [
-    { kat: "verbal", nama: "Verbal", ic: "💬", types: ["silogisme", "induktif", "analitis", "analogiKata"] },
-    { kat: "numerik", nama: "Numerik", ic: "🔢", types: ["deret", "deretTabel", "deretHuruf", "berhitung", "pecahan", "pk", "aljabar", "cerita", "perbandingan", "geometri", "peluang", "waktu", "tabel", "kecukupan"] },
-    { kat: "figural", nama: "Figural", ic: "🔷", types: ["serial", "analogiGambar", "matriks", "ketidaksamaan"] },
+    { kat: "verbal", nama: "Verbal", types: ["silogisme", "induktif", "analitis", "analogiKata"] },
+    { kat: "numerik", nama: "Numerik", types: ["deret", "deretTabel", "deretHuruf", "berhitung", "pecahan", "pk", "aljabar", "cerita", "perbandingan", "geometri", "peluang", "waktu", "tabel", "kecukupan"] },
+    { kat: "figural", nama: "Figural", types: ["serial", "analogiGambar", "matriks", "ketidaksamaan"] },
   ];
   const CADANGAN = new Set(["analogiKata", "ketidaksamaan"]);
   const ALL_TYPES = GRUP.flatMap(g => g.types).filter(t => GEN.types[t]);
@@ -181,10 +181,10 @@
   const li = x => `<li>${M(x)}</li>`;
   function trikHTML(g, full = true) {
     const t = TRIK[g]; if (!t) return "";
-    return `<div class="trik"><p class="trik-inti">💡 ${M(t.inti)}</p>${full ? `<div class="trik-cols">
-      <div><h4>🪜 Langkah</h4><ol>${t.langkah.map(li).join("")}</ol></div>
-      <div><h4>⚡ Jalan pintas</h4><ul>${t.cepat.map(li).join("")}</ul></div>
-      <div><h4>⚠️ Awas jebakan</h4><ul>${t.jebakan.map(li).join("")}</ul></div></div>` : ""}</div>`;
+    return `<div class="trik"><p class="trik-inti">${M(t.inti)}</p>${full ? `<div class="trik-cols">
+      <div><h4>Langkah</h4><ol>${t.langkah.map(li).join("")}</ol></div>
+      <div><h4>Jalan pintas</h4><ul>${t.cepat.map(li).join("")}</ul></div>
+      <div><h4>Awas jebakan</h4><ul>${t.jebakan.map(li).join("")}</ul></div></div>` : ""}</div>`;
   }
 
   // =========================================================
@@ -304,16 +304,16 @@
         const t = $("#qTimer");
         if (r.endAt) {
           const left = (r.endAt - Date.now()) / 1000;
-          if (t) { t.textContent = "⏱ " + fmtTime(left); t.classList.toggle("low", left <= 120); }
+          if (t) { t.textContent = "" + fmtTime(left); t.classList.toggle("low", left <= 120); }
           if (left <= 0) this.finish(true);
-        } else if (t) t.textContent = "⏱ " + fmtTime((Date.now() - r.startAt) / 1000);
+        } else if (t) t.textContent = "" + fmtTime((Date.now() - r.startAt) / 1000);
       }, 500);
     },
 
     render() {
       if (this.run) return this.renderRun();
       if (this.resultId) return this.renderResult();
-      this.root().innerHTML = `<div class="empty card"><div class="big-ic">🖥️</div><h2>Tidak ada ujian yang berjalan</h2><p class="muted">Mulai dari Latihan per Jenis, Tryout, atau Paket Soal.</p><div class="btn-row center-row"><a class="btn primary" href="#/tryout">🏁 Tryout TIU</a><a class="btn" href="#/jenis">🎯 Latihan per Jenis</a></div></div>`;
+      this.root().innerHTML = `<div class="empty card"><h2>Tidak ada ujian yang berjalan</h2><p class="muted">Mulai dari Latihan per Jenis, Tryout, atau Paket Soal.</p><div class="btn-row center-row"><a class="btn primary" href="#/tryout">Tryout TIU</a><a class="btn" href="#/jenis">Latihan per Jenis</a></div></div>`;
     },
 
     renderRun() {
@@ -329,19 +329,19 @@
         <div class="quiz-head">
           <div class="qh-title"><b>${esc(r.title)}</b><div class="qh-prog"><div class="progress thin"><i style="width:${pct(answered, n)}%"></i></div><span class="small muted">${answered}/${n} terjawab${r.instant ? " · mode belajar" : ""}</span></div></div>
           <div class="qh-tools">
-            <div class="timer ${r.endAt && (r.endAt - Date.now()) / 1000 <= 120 ? "low" : ""}" id="qTimer" title="${r.endAt ? "Sisa waktu" : "Waktu berjalan"}">⏱ ${timeTxt}</div>
-            ${canTrik ? `<button class="btn ${this.showTrik ? "primary" : ""}" id="trikToggle" title="Tampilkan trik cepat jenis soal ini">💡 Trik</button>` : ""}
-            <button class="btn ${Ink.on ? "primary" : ""}" id="inkToggle" title="Corat-coret di atas soal">✏️ ${Ink.on ? "Selesai coret" : "Coret"}${inkN && !Ink.on ? ` <span class="pill">${inkN}</span>` : ""}</button>
+            <div class="timer ${r.endAt && (r.endAt - Date.now()) / 1000 <= 120 ? "low" : ""}" id="qTimer" title="${r.endAt ? "Sisa waktu" : "Waktu berjalan"}">${timeTxt}</div>
+            ${canTrik ? `<button class="btn ${this.showTrik ? "primary" : ""}" id="trikToggle" title="Tampilkan trik cepat jenis soal ini">Trik</button>` : ""}
+            <button class="btn ${Ink.on ? "primary" : ""}" id="inkToggle" title="Corat-coret di atas soal">${Ink.on ? "Selesai coret" : "Coret"}${inkN && !Ink.on ? ` <span class="pill">${inkN}</span>` : ""}</button>
             <button class="btn gold" id="qFinish">Selesai</button>
           </div>
           <div class="ink-bar" ${Ink.on ? "" : "hidden"}>
             <button class="ink-tool ${Ink.tool === "pen" && Ink.color === "#e63946" ? "on" : ""}" data-tool="pen" data-color="#e63946" title="Pena merah"><i style="background:#e63946"></i></button>
             <button class="ink-tool ${Ink.tool === "pen" && Ink.color === "#1d6fe0" ? "on" : ""}" data-tool="pen" data-color="#1d6fe0" title="Pena biru"><i style="background:#1d6fe0"></i></button>
             <button class="ink-tool ${Ink.tool === "pen" && Ink.color === "#222222" ? "on" : ""}" data-tool="pen" data-color="#222222" title="Pena hitam"><i style="background:#222"></i></button>
-            <button class="ink-tool ${Ink.tool === "stabilo" ? "on" : ""}" data-tool="stabilo" title="Stabilo">🖍️</button>
-            <button class="ink-tool ${Ink.tool === "eraser" ? "on" : ""}" data-tool="eraser" title="Penghapus">🧽</button>
-            <button class="ink-tool" id="inkUndo" title="Batalkan coretan terakhir">↶</button>
-            <button class="ink-tool" id="inkClear" title="Hapus semua coretan di soal ini">🗑️</button>
+            <button class="ink-tool txt ${Ink.tool === "stabilo" ? "on" : ""}" data-tool="stabilo" title="Stabilo">Stabilo</button>
+            <button class="ink-tool txt ${Ink.tool === "eraser" ? "on" : ""}" data-tool="eraser" title="Penghapus">Hapus</button>
+            <button class="ink-tool txt" id="inkUndo" title="Batalkan coretan terakhir">Undo</button>
+            <button class="ink-tool txt" id="inkClear" title="Hapus semua coretan di soal ini">Bersihkan</button>
             <span class="small muted ink-hint">Pakai Apple Pencil, stylus, atau jari. Saat Pencil terdeteksi, jari tetap bisa untuk menggulir.</span>
           </div>
         </div>
@@ -352,7 +352,7 @@
               ${canTrik && this.showTrik ? trikHTML(ref.g) : ""}
               <div class="q-text">${M(q.t)}</div>
               ${opsiHTML(q, i => { let cls = my === i ? "sel" : ""; if (reveal) cls = LETTERS[i] === q.k ? "correct" : my === i ? "wrong" : ""; return `data-opt="${i}" class="${cls}" ${reveal ? "disabled" : ""}`; })}
-              ${reveal ? `<div class="bahas ${LETTERS[my] === q.k ? "ok" : "bad"}"><b class="bahas-title">${LETTERS[my] === q.k ? "✅ Benar!" : `❌ Kurang tepat. Kunci: ${q.k}`}</b>${M(q.b)}${ref.g && TRIK[ref.g] && !this.showTrik ? `<p class="small muted mt8">💡 ${M(TRIK[ref.g].inti)}</p>` : ""}</div>` : ""}
+              ${reveal ? `<div class="bahas ${LETTERS[my] === q.k ? "ok" : "bad"}"><b class="bahas-title">${LETTERS[my] === q.k ? "Benar!" : `Kurang tepat. Kunci: ${q.k}`}</b>${M(q.b)}${ref.g && TRIK[ref.g] && !this.showTrik ? `<p class="small muted mt8">${M(TRIK[ref.g].inti)}</p>` : ""}</div>` : ""}
               <div class="scratch-space" hidden><span>Kertas buram</span></div>
               <canvas class="ink"></canvas>
             </div>
@@ -401,7 +401,7 @@
       if (!auto) {
         const empty = r.ans.filter(a => a === null).length, flagged = r.flag.filter(Boolean).length;
         let msg = "Yakin selesai sekarang?";
-        if (empty) msg += `\n\n⚠️ ${empty} soal masih KOSONG. Salah tidak dikurangi, lebih baik diisi!`;
+        if (empty) msg += `\n\n${empty} soal masih KOSONG. Salah tidak dikurangi, lebih baik diisi!`;
         if (flagged) msg += `\n★ ${flagged} soal bertanda ragu-ragu.`;
         if (!confirm(msg)) return;
       }
@@ -429,7 +429,7 @@
       Ink.reset(); Ink.on = false;
       document.body.classList.remove("exam-mode");
       $("#navUjian").hidden = true;
-      if (auto && !silent) alert("⏰ Waktu habis! Jawabanmu sudah dinilai.");
+      if (auto && !silent) alert("Waktu habis! Jawabanmu sudah dinilai.");
       if (currentPage === "ujian") { this.render(); window.scrollTo(0, 0); }
     },
 
@@ -440,7 +440,7 @@
       if (!a) { this.resultId = null; return this.render(); }
       const qs = a.refs.map(getQ);
       const sk = skor(a), eq = setara(a), tg = target();
-      const status = eq >= tg ? ["ok", `🎯 Mantap! Setara ${eq}, sudah mencapai target ${tg}.`] : eq >= 80 ? ["warn", `✅ Setara ${eq}: lolos passing grade TIU (80). Kejar target ${tg}, kurang ${Math.ceil((tg - eq) / 5)} soal benar lagi.`] : ["bad", `⚠️ Setara ${eq}: masih di bawah passing grade 80. Fokus ke jenis soal terlemah di bawah.`];
+      const status = eq >= tg ? ["ok", `Mantap! Setara ${eq}, sudah mencapai target ${tg}.`] : eq >= 80 ? ["warn", `Setara ${eq}: lolos passing grade TIU (80). Kejar target ${tg}, kurang ${Math.ceil((tg - eq) / 5)} soal benar lagi.`] : ["bad", `Setara ${eq}: masih di bawah passing grade 80. Fokus ke jenis soal terlemah di bawah.`];
       const kats = Object.entries(a.perKat).map(([k, v]) =>
         `<div class="hbar"><span class="pill ${k}">${katLabel[k]}</span><div class="progress"><i style="width:${pct(v.benar, v.total)}%"></i></div><b class="small">${v.benar}/${v.total}</b></div>`).join("");
       const subs = Object.values(a.perSub || {}).sort((x, y) => x.benar / x.total - y.benar / y.total);
@@ -455,7 +455,7 @@
           <div class="q-no"><span class="pill dark">No. ${i + 1}</span><span class="pill ${q.kat}">${esc(q.sub)}</span>${ok ? '<span class="pill ok">✓ Benar</span>' : `<span class="pill bad">✗ ${my === null ? "Kosong" : "Salah"}</span>`}</div>
           <div class="q-text">${M(q.t)}</div>
           ${opsiHTML(q, j => `class="${LETTERS[j] === q.k ? "correct" : j === my ? "wrong" : ""}" tabindex="-1"`)}
-          <div class="bahas"><b class="bahas-title">Pembahasan (kunci ${q.k}${my !== null ? `, jawabanmu ${LETTERS[my]}` : ""})</b>${M(q.b)}${!ok && g && TRIK[g] ? `<p class="small muted mt8">💡 ${M(TRIK[g].inti)} <a href="#/trik" data-trik="${g}">Trik lengkap →</a></p>` : ""}</div>
+          <div class="bahas"><b class="bahas-title">Pembahasan (kunci ${q.k}${my !== null ? `, jawabanmu ${LETTERS[my]}` : ""})</b>${M(q.b)}${!ok && g && TRIK[g] ? `<p class="small muted mt8">${M(TRIK[g].inti)} <a href="#/trik" data-trik="${g}">Trik lengkap →</a></p>` : ""}</div>
         </div>`;
       }).join("");
       const ring = (v, max) => { const p = clamp(v / max, 0, 1), R = 52, C = 2 * Math.PI * R; return `<svg viewBox="0 0 120 120" class="ring"><circle cx="60" cy="60" r="${R}" class="ring-bg"/><circle cx="60" cy="60" r="${R}" class="ring-fg ${status[0]}" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - p)}"/></svg>`; };
@@ -476,10 +476,10 @@
         ${subs.length > 1 ? `<div class="card"><h3>Per jenis soal (terlemah di atas)</h3><div class="table-wrap"><table><tr><th>Jenis</th><th class="num">Benar</th><th class="num">%</th><th></th></tr>${subRows}</table></div></div>` : ""}
         <div class="btn-row" style="margin-bottom:16px">
           <a class="btn primary" href="${esc(a.back || "#/jenis")}">← Kembali</a>
-          <a class="btn" href="#/riwayat">📈 Riwayat skor</a>
+          <a class="btn" href="#/riwayat">Riwayat skor</a>
           <button class="btn" id="rFilter">${this.onlyWrong ? "Tampilkan semua soal" : "Tampilkan yang salah saja"}</button>
         </div>
-        <div class="card"><h2>Pembahasan</h2>${items || '<p class="ok-text">Semua benar! 🎉</p>'}</div>`;
+        <div class="card"><h2>Pembahasan</h2>${items || '<p class="ok-text">Semua benar. Mantap!</p>'}</div>`;
       $("#rFilter").addEventListener("click", () => { this.onlyWrong = !this.onlyWrong; this.renderResult(); });
       bindTrikLinks(this.root());
     },
@@ -532,7 +532,7 @@
       const c = this.cfg(), st = this.stats();
       const root = $("#jenisRoot");
       root.innerHTML = `
-        <div class="page-head"><h1>🎯 Latihan per Jenis Soal</h1>
+        <div class="page-head"><h1>Latihan per Jenis Soal</h1>
         <p class="muted">Pilih satu jenis soal. Soal dibuat otomatis oleh program, jadi variasinya tidak terbatas dan kuncinya dihitung pasti. Setiap kali mulai, soalnya baru.</p></div>
         <div class="card cfg-card">
           <div class="grid g3 mb0">
@@ -541,14 +541,14 @@
             <div class="field"><label for="jTimer">Timer</label><select id="jTimer">${[[0, "Tanpa batas (stopwatch)"], [90, "90 detik/soal (santai)"], [60, "60 detik/soal"], [45, "45 detik/soal"], [30, "30 detik/soal (ngebut)"]].map(([v, l]) => `<option value="${v}" ${c.timer === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>
           </div>
         </div>
-        ${GRUP.map(g => `<div class="grp-head"><h2>${g.ic} ${g.nama}</h2><span class="muted small">${g.types.length} jenis</span></div><div class="grid g3">${g.types.filter(t => GEN.types[t]).map(t => {
+        ${GRUP.map(g => `<div class="grp-head"><h2><span class="kdot ${g.kat}"></span>${g.nama}</h2><span class="muted small">${g.types.length} jenis</span></div><div class="grid g3">${g.types.filter(t => GEN.types[t]).map(t => {
           const T = GEN.types[t], s = st[t], acc = s ? pct(s.b, s.t) : null;
           return `<div class="card type-card ${focus === t ? "focus" : ""}" id="jt-${t}">
             <div class="tc-top"><h3>${esc(T.nama)}</h3>${CADANGAN.has(t) ? '<span class="pill">cadangan</span>' : ""}${t === "matriks" ? '<span class="pill new">baru</span>' : ""}</div>
             <p class="small muted">${esc(T.desc)}</p>
-            ${TRIK[t] ? `<p class="small tc-trik">💡 ${M(TRIK[t].inti)}</p>` : ""}
+            ${TRIK[t] ? `<p class="small tc-trik">${M(TRIK[t].inti)}</p>` : ""}
             <div class="tc-stat">${s ? `<div class="progress thin"><i class="${acc >= 75 ? "" : acc >= 50 ? "warn" : "bad"}" style="width:${acc}%"></i></div><span class="small">${s.t} soal · akurasi <b>${acc}%</b></span>` : '<span class="small muted">Belum pernah dilatih</span>'}</div>
-            <div class="btn-row"><button class="btn primary sm" data-start="${t}">Mulai →</button><button class="btn sm" data-trikbox="${t}">💡 Trik</button><button class="btn sm ghost" data-peek="${t}">Contoh</button></div>
+            <div class="btn-row"><button class="btn primary sm" data-start="${t}">Mulai →</button><button class="btn sm" data-trikbox="${t}">Trik</button><button class="btn sm ghost" data-peek="${t}">Contoh</button></div>
           </div>`;
         }).join("")}</div>`).join("")}
         <div class="card"><h3>Riwayat latihan per jenis</h3>${historyTable(a => a.kind === "jenis" || a.kind === "acak", 12)}</div>
@@ -577,7 +577,7 @@
       }));
       $$("[data-trikbox]", root).forEach(b => b.addEventListener("click", () => {
         const t = b.dataset.trikbox;
-        openBox(`<div class="modal-head"><h3>💡 Trik: ${esc(typeName(t))}</h3><button class="icon-btn" data-close aria-label="Tutup">✕</button></div>${trikHTML(t)}<div class="btn-row mt8"><button class="btn primary" data-close data-go2="${t}">Latihan sekarang →</button></div>`);
+        openBox(`<div class="modal-head"><h3>Trik: ${esc(typeName(t))}</h3><button class="icon-btn" data-close aria-label="Tutup">✕</button></div>${trikHTML(t)}<div class="btn-row mt8"><button class="btn primary" data-close data-go2="${t}">Latihan sekarang →</button></div>`);
         const g2 = $("[data-go2]", box); if (g2) g2.addEventListener("click", () => $(`[data-start="${t}"]`, root).click());
       }));
       bindView(root);
@@ -596,7 +596,7 @@
       const best = att.length ? Math.max(...att.map(setara)) : null;
       const comp = BP35.map(([t, n]) => `<tr><td><span class="pill ${GEN.types[t].kat}">${katLabel[GEN.types[t].kat]}</span></td><td>${esc(typeName(t))}</td><td class="num">${n}</td></tr>`).join("");
       root.innerHTML = `
-        <div class="page-head"><h1>🏁 Tryout TIU</h1>
+        <div class="page-head"><h1>Tryout TIU</h1>
         <p class="muted">Simulasi TIU dengan timer seperti CAT BKN. Paket soal dibuat baru setiap kali mulai, komposisinya mengikuti kisi-kisi. Di akhir kamu dapat skor, pembahasan, dan analisis per jenis soal.</p></div>
         <div class="callout"><p><b>Bobot nilai sama dengan SKD CPNS (TIU):</b> jawaban benar <b>+5</b>, salah <b>0</b>, tidak dijawab <b>0</b> (tidak ada pengurangan nilai). 35 soal → skor maksimal <b>175</b>, passing grade <b>80</b> (minimal 16 benar). Jadi jangan biarkan soal kosong: kalau ragu, tetap pilih jawaban.</p></div>
         <div class="grid g3">
@@ -631,7 +631,7 @@
           </div>
         </div>
         <div class="grid g2-1">
-          <div class="card"><div class="card-head"><h3>📈 Perkembangan skor tryout</h3><span class="small muted">${att.length}× tryout · terbaik <b>${best ?? "–"}</b></span></div>${scoreChart(att.slice(-14))}<p class="tiny muted">Skor ditampilkan dalam skala 35 soal (maks 175).</p></div>
+          <div class="card"><div class="card-head"><h3>Perkembangan skor tryout</h3><span class="small muted">${att.length}× tryout · terbaik <b>${best ?? "–"}</b></span></div>${scoreChart(att.slice(-14))}<p class="tiny muted">Skor ditampilkan dalam skala 35 soal (maks 175).</p></div>
           <div class="card"><h3>Komposisi tryout penuh</h3><div class="table-wrap comp"><table><tr><th>Kelompok</th><th>Jenis</th><th class="num">Soal</th></tr>${comp}</table></div>
             <p class="tiny muted">Jumlah per jenis tidak diumumkan resmi; komposisi ini perkiraan dari pola soal tahun-tahun sebelumnya.</p></div>
         </div>
@@ -686,14 +686,14 @@
         const best = mine.length ? Math.max(...mine.map(a => a.benar)) : null;
         const kats = [...new Set(s.soal.map(q => q.kat))].map(k => `<span class="pill ${k}">${katLabel[k]}</span>`).join(" ");
         return `<div class="card"><h3>${esc(s.nama)}</h3><p class="muted small">${esc(s.desk)}</p><p>${kats}</p>
-          <p class="small">📝 ${s.soal.length} soal · ⏱️ ${s.menit} menit · ${best === null ? "belum pernah dikerjakan" : `🏆 terbaik <b>${best}/${s.soal.length}</b> (${mine.length}×)`}</p>
+          <p class="small">${s.soal.length} soal · ${s.menit} menit · ${best === null ? "belum pernah dikerjakan" : `terbaik <b>${best}/${s.soal.length}</b> (${mine.length}×)`}</p>
           <button class="btn primary" data-start="${s.id}">Mulai →</button></div>`;
       }).join("");
       $("#quizRoot").innerHTML = `
-        <div class="page-head"><h1>📦 Paket Soal Tetap & Tryout Bersama</h1>
+        <div class="page-head"><h1>Paket Soal Tetap & Tryout Bersama</h1>
         <p class="muted">Soalnya selalu sama, cocok untuk mengukur kemajuan (bandingkan skor pertama dan berikutnya). Untuk soal yang selalu baru, pakai <a href="#/jenis">Latihan per Jenis</a> atau <a href="#/tryout">Tryout</a>.</p></div>
         <div class="grid g2">${cards}</div>
-        <div class="card"><div class="card-head"><h3>🤝 Paket Tryout Bersama (35 soal · 45 menit)</h3></div>
+        <div class="card"><div class="card-head"><h3>Paket Tryout Bersama (35 soal · 45 menit)</h3></div>
           <p class="muted small">Soal di setiap paket <b>selalu sama</b> di HP/laptop mana pun, jadi bisa dikerjakan bareng teman lalu bandingkan skor. Komposisi sesuai kisi-kisi TIU (10 verbal · 15 numerik · 10 figural), bobot benar +5, salah/kosong 0, maks 175.</p>
           <div class="pb-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">${Array.from({ length: PB_N }, (_, i) => {
             const id = "pb" + (i + 1), mine = att.filter(a => a.setId === id), best = mine.length ? Math.max(...mine.map(a => a.benar)) * 5 : null;
@@ -728,12 +728,12 @@
       const totalQ = all.reduce((x, a) => x + a.total, 0), totalB = all.reduce((x, a) => x + a.benar, 0);
       const trend = to.length >= 2 ? setara(to[to.length - 1]) - setara(to[to.length - 2]) : null;
       $("#riwayatRoot").innerHTML = `
-        <div class="page-head"><h1>📈 Riwayat & Skor</h1><p class="muted">Semua hasil latihan dan tryout tersimpan di browser ini. Skor TIU = jumlah benar × 5; untuk jumlah soal selain 35 ditampilkan juga <b>setara skala 35 soal</b> (maks 175).</p></div>
+        <div class="page-head"><h1>Riwayat & Skor</h1><p class="muted">Semua hasil latihan dan tryout tersimpan di browser ini. Skor TIU = jumlah benar × 5; untuk jumlah soal selain 35 ditampilkan juga <b>setara skala 35 soal</b> (maks 175).</p></div>
         <div class="grid g4">
-          ${statCard("🏆", "Skor tryout terbaik", to.length ? Math.max(...to.map(setara)) : "–", "skala 175")}
-          ${statCard("📊", "Rata-rata 5 tryout terakhir", avg5 ?? "–", `target ${target()}`)}
-          ${statCard("📈", "Perubahan terakhir", trend === null ? "–" : (trend > 0 ? "+" : "") + trend, "vs tryout sebelumnya")}
-          ${statCard("✍️", "Total soal dikerjakan", nf(totalQ), `akurasi ${pct(totalB, totalQ)}%`)}
+          ${statCard("", "Skor tryout terbaik", to.length ? Math.max(...to.map(setara)) : "–", "skala 175")}
+          ${statCard("", "Rata-rata 5 tryout terakhir", avg5 ?? "–", `target ${target()}`)}
+          ${statCard("", "Perubahan terakhir", trend === null ? "–" : (trend > 0 ? "+" : "") + trend, "vs tryout sebelumnya")}
+          ${statCard("", "Total soal dikerjakan", nf(totalQ), `akurasi ${pct(totalB, totalQ)}%`)}
         </div>
         <div class="card"><div class="card-head"><h3>Grafik skor tryout</h3><span class="small muted">${to.length} tryout</span></div>${scoreChart(to.slice(-20))}</div>
         <div class="card">
@@ -749,7 +749,7 @@
       bindView(root);
     },
   };
-  function statCard(ic, lbl, val, sub) { return `<div class="card stat"><span class="stat-ic">${ic}</span><div class="lbl">${lbl}</div><div class="val">${val}</div><div class="sub">${sub}</div></div>`; }
+  function statCard(ic, lbl, val, sub) { return `<div class="card stat"><div class="lbl">${lbl}</div><div class="val">${val}</div><div class="sub">${sub}</div></div>`; }
 
   // =========================================================
   // BERANDA
@@ -759,7 +759,7 @@
     const tgl = store.get("tglUjian", "");
     if (!tgl) { el.innerHTML = `<span class="sub">Isi tanggal ujianmu untuk hitung mundur.</span>`; return; }
     let ms = new Date(tgl + "T07:00:00") - new Date();
-    if (ms <= 0) { el.innerHTML = `<span class="sub">🔥 Hari ujian sudah tiba/lewat. Semangat!</span>`; return; }
+    if (ms <= 0) { el.innerHTML = `<span class="sub">Hari ujian sudah tiba/lewat. Semangat!</span>`; return; }
     const d = Math.floor(ms / 864e5); ms -= d * 864e5;
     const h = Math.floor(ms / 36e5);
     el.innerHTML = `<div><b>${d}</b><span>hari</span></div><div><b>${h}</b><span>jam</span></div><div><b>${(d / 7).toFixed(1)}</b><span>minggu</span></div>`;
@@ -781,10 +781,10 @@
     const last5 = to.slice(-5), avg5 = last5.length ? Math.round(last5.reduce((x, a) => x + setara(a), 0) / last5.length) : null;
     const totalQ = att.reduce((x, a) => x + a.total, 0), totalB = att.reduce((x, a) => x + a.benar, 0);
     $("#dashStats").innerHTML =
-      statCard("🏁", "Tryout terakhir", last ? setara(last) : "–", last ? `${last.benar}/${last.total} benar · ${fmtDay(last.id)}` : "belum ada tryout") +
-      statCard("🏆", "Skor terbaik", best ?? "–", best === null ? "skala 175" : best >= tg ? "✅ target tercapai" : `kurang ${tg - best} dari target`) +
-      statCard("📊", "Rata-rata 5 terakhir", avg5 ?? "–", `target ${tg} · PG 80`) +
-      statCard("✍️", "Soal dikerjakan", nf(totalQ), `akurasi ${pct(totalB, totalQ)}%`);
+      statCard("", "Tryout terakhir", last ? setara(last) : "–", last ? `${last.benar}/${last.total} benar · ${fmtDay(last.id)}` : "belum ada tryout") +
+      statCard("", "Skor terbaik", best ?? "–", best === null ? "skala 175" : best >= tg ? "target tercapai" : `kurang ${tg - best} dari target`) +
+      statCard("", "Rata-rata 5 terakhir", avg5 ?? "–", `target ${tg} · PG 80`) +
+      statCard("", "Soal dikerjakan", nf(totalQ), `akurasi ${pct(totalB, totalQ)}%`);
     $("#dashChart").innerHTML = scoreChart(to.slice(-12));
     const kat = {};
     att.forEach(a => Object.entries(a.perKat || {}).forEach(([k, v]) => { kat[k] = kat[k] || { b: 0, t: 0 }; kat[k].b += v.benar; kat[k].t += v.total; }));
@@ -796,7 +796,7 @@
       ? weak.map(([g, v]) => `<div class="weak-row"><span class="small">${esc(typeName(g))}</span><div class="progress thin"><i class="${pct(v.b, v.t) < 50 ? "bad" : pct(v.b, v.t) < 75 ? "warn" : ""}" style="width:${pct(v.b, v.t)}%"></i></div><b class="small">${pct(v.b, v.t)}%</b><a class="btn sm" href="#/jenis?g=${g}">Latih</a></div>`).join("") + `<p class="tiny muted">Akurasi per jenis soal (minimal 3 soal), terendah di atas.</p>`
       : `<p class="muted">Belum cukup data. Kerjakan tryout atau beberapa latihan dulu.</p>`;
     const run = Exam.run;
-    $("#dashRun").innerHTML = run ? `<div class="callout warn"><p>⏳ Ada ujian yang belum selesai: <b>${esc(run.title)}</b>. <a href="#/ujian">Lanjutkan →</a></p></div>` : "";
+    $("#dashRun").innerHTML = run ? `<div class="callout warn"><p>Ada ujian yang belum selesai: <b>${esc(run.title)}</b>. <a href="#/ujian">Lanjutkan →</a></p></div>` : "";
   }
 
   // =========================================================
@@ -810,8 +810,8 @@
     const allPass = twk >= 65 && tiu >= 80 && tkp >= 166;
     $("#calcOut").innerHTML = `<div class="table-wrap"><table><tr><th>Subtes</th><th class="num">Skor</th><th class="num">PG</th><th>Status</th></tr>
       ${row("TWK", twk, 150, 65)}${row("TIU", tiu, 175, 80)}${row("TKP", tkp, 225, 166)}
-      <tr class="hl"><td><b>Total</b></td><td class="num"><b>${tot}</b> <span class="muted tiny">/ 550</span></td><td class="num">${tgt ? tgt + " (target)" : "—"}</td><td>${tgt ? (tot >= tgt ? '<span class="pill ok">Target tercapai 🎉</span>' : `<span class="pill bad">Kurang ${tgt - tot}</span>`) : ""}</td></tr></table></div>
-      <div class="callout ${allPass ? "" : "bad"}"><p>${allPass ? "✅ Lolos semua passing grade." : "❌ Belum lolos semua passing grade. Satu subtes di bawah PG = gugur, walau totalnya tinggi."}</p></div>`;
+      <tr class="hl"><td><b>Total</b></td><td class="num"><b>${tot}</b> <span class="muted tiny">/ 550</span></td><td class="num">${tgt ? tgt + " (target)" : "—"}</td><td>${tgt ? (tot >= tgt ? '<span class="pill ok">Target tercapai</span>' : `<span class="pill bad">Kurang ${tgt - tot}</span>`) : ""}</td></tr></table></div>
+      <div class="callout ${allPass ? "" : "bad"}"><p>${allPass ? "Lolos semua passing grade." : "Belum lolos semua passing grade. Satu subtes di bawah PG = gugur, walau totalnya tinggi."}</p></div>`;
   }
   ["#cTwk", "#cTiu", "#cTkp", "#cTarget"].forEach(s => $(s).addEventListener("input", calc));
   $("#cFromTo").addEventListener("click", () => { const to = store.get("attempts", []).filter(isTO); if (!to.length) return alert("Belum ada tryout."); $("#cTiu").value = setara(to[to.length - 1]) / 5; calc(); });
@@ -863,7 +863,7 @@
   function renderTrik() {
     const focus = store.get("trikFocus", null); store.del("trikFocus");
     $("#trikRoot").innerHTML = `<div class="chip-nav">${GRUP.map(g => g.types.map(t => `<a href="#/trik" data-jump="${t}" class="chip">${esc(typeName(t))}</a>`).join("")).join("")}</div>` +
-      GRUP.map(g => `<div class="grp-head"><h2>${g.ic} ${g.nama}</h2></div>${g.types.filter(t => TRIK[t]).map(t => `
+      GRUP.map(g => `<div class="grp-head"><h2><span class="kdot ${g.kat}"></span>${g.nama}</h2></div>${g.types.filter(t => TRIK[t]).map(t => `
         <div class="card trik-card" id="tr-${t}">
           <div class="card-head"><h3>${esc(typeName(t))} ${CADANGAN.has(t) ? '<span class="pill">cadangan</span>' : ""}</h3><a class="btn sm primary" href="#/jenis?g=${t}">Latih →</a></div>
           ${trikHTML(t)}
@@ -894,10 +894,10 @@
       $("#drillRoot").innerHTML = `
         <div class="card"><h3>Pilih jenis soal</h3>
           <div class="chk-grid" id="dTypes">${Object.entries(DRILL_TYPES).map(([k, t]) => `<label class="chk"><input type="checkbox" value="${k}" ${sel.includes(k) ? "checked" : ""}> ${t.nama}</label>`).join("")}</div>
-          <div class="btn-row" style="margin-top:14px;align-items:center"><select id="dLen"><option value="10">10 soal</option><option value="20" selected>20 soal</option><option value="40">40 soal</option></select><button class="btn primary" id="dStart">Mulai ⚡</button></div>
+          <div class="btn-row" style="margin-top:14px;align-items:center"><select id="dLen"><option value="10">10 soal</option><option value="20" selected>20 soal</option><option value="40">40 soal</option></select><button class="btn primary" id="dStart">Mulai</button></div>
           <p class="small muted" style="margin-top:10px">Tulis angkanya saja, desimal boleh pakai koma. Tekan <kbd>Enter</kbd>/OK untuk menjawab.</p></div>
         <div class="card"><h3>Rekor & riwayat</h3>
-          ${best ? `<p>🏆 Terbaik: <b>${best.benar}/${best.total}</b>, rata-rata <b>${best.avg.toFixed(1)} detik</b>/soal</p>` : '<p class="muted">Belum ada sesi.</p>'}
+          ${best ? `<p>Terbaik: <b>${best.benar}/${best.total}</b>, rata-rata <b>${best.avg.toFixed(1)} detik</b>/soal</p>` : '<p class="muted">Belum ada sesi.</p>'}
           ${hist.length ? `<div class="table-wrap"><table><tr><th>Waktu</th><th class="num">Benar</th><th class="num">Rata-rata</th></tr>${hist.slice().reverse().slice(0, 10).map(h => `<tr><td>${fmtDate(h.id)}</td><td class="num">${h.benar}/${h.total}</td><td class="num">${h.avg.toFixed(1)} dtk</td></tr>`).join("")}</table></div>` : ""}</div>`;
       $("#dStart").addEventListener("click", () => {
         const types = $$("#dTypes input:checked").map(i => i.value);
@@ -925,7 +925,7 @@
         const dt = (performance.now() - s.t0) / 1000;
         s.times.push(dt); s.i++;
         if (ok) { s.benar++; $("#dFb").innerHTML = `<span class="pill ok">✓ Benar · ${dt.toFixed(1)} dtk</span>`; s.waiting = true; setTimeout(() => { if (s.waiting && this.s === s) this.next(); }, 450); }
-        else { $("#dFb").innerHTML = `<span class="pill bad">✗ Jawaban: ${nf(s.cur.a)}</span><p class="small" style="margin-top:6px">💡 ${M(esc(s.cur.hint))}</p><p class="small muted">Tekan Enter/OK untuk lanjut</p>`; s.waiting = true; inp.readOnly = true; }
+        else { $("#dFb").innerHTML = `<span class="pill bad">✗ Jawaban: ${nf(s.cur.a)}</span><p class="small" style="margin-top:6px">${M(esc(s.cur.hint))}</p><p class="small muted">Tekan Enter/OK untuk lanjut</p>`; s.waiting = true; inp.readOnly = true; }
       };
       $("#dGo").addEventListener("click", submit);
       inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submit(); } });
@@ -940,9 +940,9 @@
       const isBest = !best || rec.benar / rec.total > best.benar / best.total || (rec.benar / rec.total === best.benar / best.total && avg < best.avg);
       if (isBest) store.set("drillBest", rec);
       $("#drillRoot").innerHTML = `<div class="card center"><div class="muted">Hasil sesi</div><div class="score-big">${s.benar}/${s.total}</div>
-          <p>Rata-rata <b>${avg.toFixed(1)} detik</b>/soal ${isBest ? '<span class="pill ok">🏆 Rekor baru!</span>' : ""}</p>
+          <p>Rata-rata <b>${avg.toFixed(1)} detik</b>/soal ${isBest ? '<span class="pill ok">Rekor baru!</span>' : ""}</p>
           <p class="muted small">${avg <= 5 ? "Sudah refleks! Pertahankan." : avg <= 10 ? "Bagus. Ulangi sampai rata-rata ≤ 5 detik." : "Ulangi hafalan di Materi Numerik, lalu coba lagi."}</p>
-          <div class="btn-row center-row"><button class="btn primary" id="dAgain">Lagi ⚡</button><a class="btn" href="#/numerik">Materi numerik</a></div></div>`;
+          <div class="btn-row center-row"><button class="btn primary" id="dAgain">Lagi</button><a class="btn" href="#/numerik">Materi numerik</a></div></div>`;
       this.s = null;
       $("#dAgain").addEventListener("click", () => this.render());
     },
@@ -977,7 +977,7 @@
           ${q ? `<details><summary>Lihat soal & pembahasan</summary><div class="q-text">${M(q.t)}</div>${opsiHTML(q, j => `class="${LETTERS[j] === q.k ? "correct" : LETTERS[j] === e.jawab ? "wrong" : ""}" tabindex="-1"`)}<div class="bahas">${M(q.b)}</div></details>` : ""}
         </div>`;
       }).join("") : `<div class="card"><p class="muted">Belum ada catatan${logFilter !== "semua" ? " untuk filter ini" : ""}. Soal yang salah dari latihan/tryout masuk ke sini otomatis.</p></div>`}
-      <div class="card"><h3>➕ Tambah catatan manual</h3><p class="small muted">Untuk soal dari tryout/aplikasi lain.</p>
+      <div class="card"><h3>Tambah catatan manual</h3><p class="small muted">Untuk soal dari tryout/aplikasi lain.</p>
         <div class="grid g3">
           <div class="field"><label for="mSrc">Sumber</label><input type="text" id="mSrc" placeholder="mis. TO aplikasi X #3"></div>
           <div class="field"><label for="mSub">Sub-materi</label><select id="mSub">${SUBS.map(x => `<option>${x}</option>`).join("")}</select></div>

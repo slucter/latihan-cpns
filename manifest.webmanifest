@@ -6,8 +6,8 @@
   "start_url": "./#/beranda",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f7fb",
-  "theme_color": "#2b59ff",
+  "background_color": "#fff8ee",
+  "theme_color": "#fff8ee",
   "icons": [
     { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
