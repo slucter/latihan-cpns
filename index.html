@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Latihan TIU CPNS: Soal, Tryout & Trik Cepat</title>
+  <meta name="description" content="Latihan TIU SKD CPNS gratis: soal tak terbatas per jenis sesuai kisi-kisi, tryout 35 soal bertimer, pembahasan lengkap, trik cepat, riwayat skor, dan kalkulator SKD.">
+  <meta name="theme-color" content="#2b59ff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Latihan TIU">
+  <meta property="og:title" content="Latihan TIU CPNS">
+  <meta property="og:description" content="Soal TIU tak terbatas sesuai kisi-kisi, tryout bertimer, pembahasan & trik cepat.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#/beranda">
+      <div class="brand-logo">TIU</div>
+      <div><b>Latihan TIU</b><small>SKD CPNS · gratis</small></div>
+    </a>
+    <nav class="nav">
+      <a href="#/beranda" data-nav="beranda"><span class="ic">🏠</span>Beranda</a>
+      <a href="#/ujian" data-nav="ujian" id="navUjian" hidden><span class="ic">⏳</span>Ujian berjalan<span class="dot"></span></a>
+      <div class="nav-group">Latihan</div>
+      <a href="#/jenis" data-nav="jenis"><span class="ic">🎯</span>Latihan per Jenis</a>
+      <a href="#/tryout" data-nav="tryout"><span class="ic">🏁</span>Tryout TIU</a>
+      <a href="#/latihan" data-nav="latihan"><span class="ic">📦</span>Paket Soal Tetap</a>
+      <a href="#/drill" data-nav="drill"><span class="ic">⚡</span>Hitung Cepat</a>
+      <div class="nav-group">Progres</div>
+      <a href="#/riwayat" data-nav="riwayat"><span class="ic">📈</span>Riwayat & Skor</a>
+      <a href="#/log" data-nav="log"><span class="ic">📒</span>Log Kesalahan</a>
+      <div class="nav-group">Belajar</div>
+      <a href="#/trik" data-nav="trik"><span class="ic">💡</span>Trik Cepat</a>
+      <a href="#/info" data-nav="info"><span class="ic">📋</span>Kisi-kisi TIU</a>
+      <a href="#/strategi" data-nav="strategi"><span class="ic">🧭</span>Strategi Ujian</a>
+      <a href="#/verbal" data-nav="verbal"><span class="ic">💬</span>Materi Verbal</a>
+      <a href="#/numerik" data-nav="numerik"><span class="ic">🔢</span>Materi Numerik</a>
+      <a href="#/figural" data-nav="figural"><span class="ic">🔷</span>Materi Figural</a>
+      <a href="#/rencana" data-nav="rencana"><span class="ic">🗓️</span>Rencana Belajar</a>
+      <div class="nav-group">Alat</div>
+      <a href="#/kalkulator" data-nav="kalkulator"><span class="ic">🧮</span>Kalkulator SKD</a>
+    </nav>
+    <div class="sidebar-foot">
+      <button class="btn sm ghost" id="themeBtn" type="button">🌙 Mode gelap</button>
+      <p class="tiny muted">Progres tersimpan di browser perangkat ini.</p>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" type="button" aria-label="Buka menu">☰</button>
+      <a class="topbar-brand" href="#/beranda"><span class="brand-logo sm">TIU</span><b>Latihan TIU</b></a>
+      <button class="icon-btn" id="themeBtn2" type="button" aria-label="Ganti tema">🌙</button>
+    </header>
+
+    <main class="content" id="content">
+
+<!-- ================================================= BERANDA -->
+<section data-page="beranda" hidden>
+  <div id="dashRun"></div>
+  <div class="hero">
+    <div class="hero-main">
+      <span class="eyebrow">SKD CPNS · Tes Intelegensia Umum</span>
+      <h1>Latihan TIU sampai lancar 💪</h1>
+      <p>Soal tak terbatas untuk 21 jenis soal TIU, tryout bertimer seperti CAT, pembahasan langkah demi langkah, dan trik cepat di setiap soal.</p>
+      <div class="btn-row">
+        <a class="btn light" href="#/tryout">🏁 Mulai Tryout 35 Soal</a>
+        <button class="btn glass" id="quickStart" type="button">⚡ Latihan Cepat 10 Soal</button>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="target-box">
+        <span class="lbl">Target skor TIU-mu</span>
+        <div class="target-val"><input type="number" id="setTarget" min="80" max="175" step="5" aria-label="Target skor TIU"><span>/ 175</span></div>
+        <span class="sub" id="targetInfo"></span>
+      </div>
+      <div class="target-box" id="cdBox">
+        <span class="lbl">Tanggal ujian SKD-mu</span>
+        <input type="date" id="setTgl" aria-label="Tanggal ujian">
+        <div class="countdown" id="countdown"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g4" id="dashStats"></div>
+
+  <div class="grid g2-1">
+    <div class="card">
+      <div class="card-head"><h3>📈 Perkembangan skor tryout</h3><a class="link-sm" href="#/riwayat">Semua riwayat →</a></div>
+      <div id="dashChart"></div>
+    </div>
+    <div class="card">
+      <h3>🧩 Penguasaan per kelompok</h3>
+      <div id="dashKat"></div>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>🔍 Jenis soal terlemah</h3>
+      <div id="dashWeak"></div>
+    </div>
+    <div class="card">
+      <h3>👣 Cara pakai yang efektif</h3>
+      <ol class="steps">
+        <li>Kerjakan <a href="#/tryout">Tryout TIU</a> sekali untuk tahu skor awal.</li>
+        <li>Lihat jenis soal terlemah, baca <a href="#/trik">Trik Cepat</a>-nya.</li>
+        <li>Latih jenis itu di <a href="#/jenis">Latihan per Jenis</a> mode <b>belajar</b> (pembahasan langsung muncul).</li>
+        <li>Isi alasan salah di <a href="#/log">Log Kesalahan</a>.</li>
+        <li>Ulangi tryout tiap 2–3 hari dan pantau grafiknya naik.</li>
+      </ol>
+    </div>
+  </div>
+
+  <a class="card card-link" href="#/kalkulator">
+    <span class="big-ic">🧮</span>
+    <div><b>Kalkulator skor SKD</b><p class="muted small mt0">Hitung total TWK + TIU + TKP dan cek passing grade.</p></div>
+    <span class="chev">→</span>
+  </a>
+</section>
+
+<!-- ================================================= KISI-KISI -->
+<section data-page="info" hidden>
+  <div class="page-head">
+    <h1>📋 Kisi-kisi & Aturan TIU</h1>
+    <p class="muted">Ringkasan format SKD dan materi TIU terbaru.</p>
+  </div>
+  <div class="callout warn">
+    <p><b>Catatan sumber:</b> angka di halaman ini dirangkum dari KepmenPANRB tentang nilai ambang batas SKD (versi terbaru yang diberitakan media & portal CPNS). Selalu cocokkan dengan pengumuman resmi di <b>sscasn.bkn.go.id</b> dan <b>jdih.menpan.go.id</b>.</p>
+  </div>
+
+  <div class="card">
+    <h2>Format SKD (CAT BKN)</h2>
+    <div class="table-wrap"><table>
+      <tr><th>Subtes</th><th class="num">Soal</th><th>Penilaian</th><th class="num">Maks</th><th class="num">Passing grade</th></tr>
+      <tr><td>TWK</td><td class="num">30</td><td>benar 5, salah/kosong 0</td><td class="num">150</td><td class="num">65</td></tr>
+      <tr class="hl"><td><b>TIU</b></td><td class="num"><b>35</b></td><td>benar 5, salah/kosong 0</td><td class="num"><b>175</b></td><td class="num"><b>80</b></td></tr>
+      <tr><td>TKP</td><td class="num">45</td><td>tiap opsi bernilai 1–5</td><td class="num">225</td><td class="num">166</td></tr>
+      <tr><td><b>Total</b></td><td class="num">110</td><td>harus lolos <b>semua</b> subtes</td><td class="num">550</td><td class="num">—</td></tr>
+    </table></div>
+    <ul>
+      <li>Waktu <b>100 menit</b> untuk 110 soal. Idealnya TIU dikerjakan ±40–45 menit.</li>
+      <li>Passing grade TIU 80 = minimal <b>16 benar</b>. Supaya bersaing, kejar <b>24–28 benar</b> (120–140).</li>
+      <li>Salah tidak dikurangi, jadi <b>jangan ada soal yang kosong</b>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Materi TIU terbaru</h2>
+    <div class="table-wrap"><table>
+      <tr><th>Kelompok</th><th>Materi</th><th>Latihan di web ini</th></tr>
+      <tr><td><span class="pill verbal">Verbal</span></td><td>Silogisme · Penalaran induktif · Penalaran analitis</td><td><a href="#/jenis?g=silogisme">Silogisme</a>, <a href="#/jenis?g=induktif">Induktif</a>, <a href="#/jenis?g=analitis">Analitis</a></td></tr>
+      <tr><td><span class="pill numerik">Numerik</span></td><td>Berhitung · Deret angka · Perbandingan kuantitatif · Soal cerita</td><td><a href="#/jenis?g=berhitung">Berhitung</a>, <a href="#/jenis?g=deret">Deret</a>, <a href="#/jenis?g=pk">Perbandingan kuantitatif</a>, <a href="#/jenis?g=cerita">Soal cerita</a>, <a href="#/jenis?g=perbandingan">Senilai & tidak senilai</a>, <a href="#/jenis?g=geometri">Geometri</a>, <a href="#/jenis?g=peluang">Peluang</a>, <a href="#/jenis?g=kecukupan">Kecukupan data</a>, dll.</td></tr>
+      <tr><td><span class="pill figural">Figural</span></td><td>Serial · Analogi · <b>Penalaran matriks</b></td><td><a href="#/jenis?g=serial">Serial</a>, <a href="#/jenis?g=analogiGambar">Analogi</a>, <a href="#/jenis?g=matriks">Matriks</a></td></tr>
+    </table></div>
+    <div class="callout">
+      <p><b>Perubahan penting dibanding kisi-kisi lama:</b></p>
+      <ul>
+        <li>Figural: <i>ketidaksamaan gambar</i> diganti <b>penalaran matriks</b> (kotak 3×3).</li>
+        <li>Verbal: <b>penalaran induktif</b> disebut jelas; analogi kata kemungkinan tidak lagi jadi kategori sendiri.</li>
+      </ul>
+      <p>Analogi kata dan ketidaksamaan gambar tetap disediakan sebagai <b>latihan cadangan</b>, karena masih sering muncul di tryout.</p>
+    </div>
+    <p class="small muted">Jumlah soal per materi tidak pernah diumumkan resmi. Komposisi tryout di web ini mengikuti pola soal tahun-tahun sebelumnya.</p>
+  </div>
+</section>
+
+<!-- ================================================= RENCANA -->
+<section data-page="rencana" hidden>
+  <div class="page-head">
+    <h1>🗓️ Rencana Belajar TIU (6 minggu)</h1>
+    <p class="muted">Minimal <b>60–90 menit/hari</b>. Akhir pekan: 1× tryout + bahas kesalahan.</p>
+  </div>
+  <div class="card">
+    <div class="table-wrap"><table>
+      <tr><th>Minggu</th><th>Fokus</th><th>Target</th></tr>
+      <tr><td>1</td><td>Hafalan numerik, berhitung cepat, silogisme</td><td>Tryout pertama untuk skor awal</td></tr>
+      <tr><td>2</td><td>Deret, perbandingan kuantitatif, analitis</td><td>Deret ≤ 30 detik/soal</td></tr>
+      <tr><td>3</td><td>Soal cerita, senilai & tidak senilai, penalaran induktif</td><td>Tryout ≥ 100</td></tr>
+      <tr><td>4</td><td>Figural (serial, analogi, matriks), geometri, peluang, kecukupan data</td><td>Tryout ≥ 115</td></tr>
+      <tr><td>5</td><td>Ulang soal di Log Kesalahan, tryout tiap 2 hari</td><td>Tryout ≥ target</td></tr>
+      <tr><td>6</td><td>Tryout + review ringan, jaga kondisi</td><td>Stabil di atas target</td></tr>
+    </table></div>
+  </div>
+  <div class="card">
+    <h3>Rutinitas harian (±75 menit)</h3>
+    <ol class="steps">
+      <li><b>10 menit</b>: <a href="#/drill">Hitung Cepat</a>.</li>
+      <li><b>20 menit</b>: baca <a href="#/trik">Trik Cepat</a> 1–2 jenis soal.</li>
+      <li><b>30 menit</b>: <a href="#/jenis">Latihan per Jenis</a> 15–20 soal.</li>
+      <li><b>15 menit</b>: bahas yang salah, isi <a href="#/log">Log Kesalahan</a>.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>Checklist progres</h3><span class="small muted">sebagian tercentang otomatis dari hasil latihanmu</span></div>
+    <div class="progress" style="margin:10px 0 6px"><i id="planBar" style="width:0"></i></div>
+    <div class="checklist" id="checklist"></div>
+  </div>
+</section>
+
+<!-- ================================================= STRATEGI -->
+<section data-page="strategi" hidden>
+  <div class="page-head"><h1>🧭 Strategi Mengerjakan TIU</h1></div>
+  <div class="grid g3">
+    <div class="card tip"><span class="tip-ic">1</span><h3>Jangan ada yang kosong</h3><p>Salah <b>tidak dikurangi</b>. Sisa 1 menit? Isi semua yang kosong.</p></div>
+    <div class="card tip"><span class="tip-ic">2</span><h3>Semua soal bernilai 5</h3><p>Deret 20 detik = soal cerita 3 menit. <b>Ambil yang cepat dulu.</b></p></div>
+    <div class="card tip"><span class="tip-ic">3</span><h3>Tidak harus benar semua</h3><p>Target 26/35 berarti boleh melewati ±9 soal tersulit.</p></div>
+  </div>
+  <div class="card">
+    <h2>Pembagian waktu 100 menit SKD</h2>
+    <div class="table-wrap"><table>
+      <tr><th>Urutan</th><th>Subtes</th><th>Waktu</th><th>Alasan</th></tr>
+      <tr><td>1</td><td>TKP (45)</td><td>25 menit</td><td>tidak ada nilai 0, cepat, jadi pemanasan</td></tr>
+      <tr><td>2</td><td>TWK (30)</td><td>20 menit</td><td>hafalan: tahu langsung jawab</td></tr>
+      <tr class="hl"><td>3</td><td><b>TIU (35)</b></td><td><b>45 menit</b></td><td>butuh fokus penuh</td></tr>
+      <tr><td>4</td><td>Sisa</td><td>10 menit</td><td>kembali ke soal ragu-ragu</td></tr>
+    </table></div>
+    <p class="small muted">Di CAT kamu bebas lompat nomor. Sesuaikan urutan setelah beberapa kali tryout.</p>
+  </div>
+  <div class="card">
+    <h2>Teknik 2 putaran (45 menit TIU)</h2>
+    <div class="grid g2">
+      <div class="sub-card"><h3>Putaran 1 (±30 menit)</h3><ul>
+        <li>Dalam <b>10 detik</b> putuskan: soal <i>cepat</i> atau <i>lama</i>.</li>
+        <li>Cepat (deret, berhitung, silogisme, serial): kerjakan ≤ 60 detik.</li>
+        <li>Lama (analitis panjang, cerita rumit): isi tebakan, <b>tandai ragu-ragu</b>, lewati.</li></ul></div>
+      <div class="sub-card"><h3>Putaran 2 (±15 menit)</h3><ul>
+        <li>Buka soal bertanda ragu-ragu, mulai dari yang paling mungkin.</li>
+        <li>Lebih dari 2 menit tanpa kemajuan? Tebak terbaik, lanjut.</li></ul></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Prioritas jenis soal (dari tercepat)</h2>
+    <ol class="steps">
+      <li>Deret angka/huruf</li><li>Berhitung cepat</li><li>Silogisme</li><li>Serial & analogi gambar</li>
+      <li>Perbandingan kuantitatif & kecukupan data</li><li>Penalaran induktif</li><li>Soal cerita, perbandingan, peluang</li><li>Penalaran matriks</li>
+      <li>Analitis (posisi/urutan), paling makan waktu</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>Teknik "jawab dari opsi"</h2>
+    <ul>
+      <li><b>Substitusi opsi:</b> masukkan opsi ke soal, mulai dari opsi tengah (C). Opsi angka biasanya urut, jadi kalau C kebesaran, cek B/A.</li>
+      <li><b>Cek angka satuan:</b> 37 × 43 pasti berakhiran 1 → coret opsi lain.</li>
+      <li><b>Estimasi:</b> 4,98 × 201 ≈ 1000.</li>
+      <li><b>Kata absolut</b> ("pasti", "semua", "selalu") di penalaran induktif biasanya salah.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Mindset hari-H</h2>
+    <ul>
+      <li>Soal sulit di awal itu biasa. <b>Jangan panik, lewati.</b></li>
+      <li>Fokus ke soal, jangan terus melirik skor sementara.</li>
+      <li>Tidur cukup lebih berguna daripada begadang belajar.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================================================= TRIK CEPAT -->
+<section data-page="trik" hidden>
+  <div class="page-head">
+    <h1>💡 Trik Cepat per Jenis Soal</h1>
+    <p class="muted">Ringkas & langsung pakai: <b>langkah kerja</b>, <b>jalan pintas</b>, dan <b>jebakan</b> yang sering bikin salah. Klik "Latih" untuk langsung mencoba.</p>
+  </div>
+  <div id="trikRoot"></div>
+</section>
+
+<!-- ================================================= VERBAL -->
+<section data-page="verbal" hidden>
+  <div class="page-head"><h1>💬 Materi TIU Verbal</h1><p class="muted">Silogisme · Penalaran induktif · Analitis · Analogi kata (cadangan)</p></div>
+  <div class="tabs" data-tabs="verbal">
+    <button data-tab="silo" class="active">Silogisme</button>
+    <button data-tab="induk">Penalaran induktif</button>
+    <button data-tab="anal">Analitis</button>
+    <button data-tab="analogi">Analogi kata</button>
+  </div>
+
+  <div data-tabpanel="silo">
+    <div class="card">
+      <h2>Rumus "Jika… maka…"</h2>
+      <p>Kesimpulan harus <b>pasti benar</b> dari premis. Jangan pakai pengetahuan umum. Tulis "jika p maka q" sebagai <b>p → q</b>.</p>
+      <div class="table-wrap"><table>
+        <tr><th>Nama</th><th>Premis</th><th>Kesimpulan</th><th></th></tr>
+        <tr><td>Modus Ponens</td><td>p → q, <b>p</b></td><td><b>q</b></td><td class="ok-text">✅ valid</td></tr>
+        <tr><td>Modus Tollens</td><td>p → q, <b>~q</b></td><td><b>~p</b></td><td class="ok-text">✅ valid</td></tr>
+        <tr><td>Silogisme</td><td>p → q, q → r</td><td><b>p → r</b></td><td class="ok-text">✅ valid</td></tr>
+        <tr><td>Disjungsi</td><td>p atau q, <b>~p</b></td><td><b>q</b></td><td class="ok-text">✅ valid</td></tr>
+        <tr><td>Jebakan 1</td><td>p → q, <b>q</b></td><td>p</td><td class="bad-text">❌ tidak valid</td></tr>
+        <tr><td>Jebakan 2</td><td>p → q, <b>~p</b></td><td>~q</td><td class="bad-text">❌ tidak valid</td></tr>
+      </table></div>
+      <div class="callout"><p><b>Ekuivalen:</b> p → q ≡ ~q → ~p (kontraposisi) ≡ ~p atau q.<br>Kalau tidak ada opsi yang cocok, cari bentuk <b>kontraposisi</b> atau <b>"~p atau q"</b>.</p></div>
+      <p>Contoh: "Jika rajin, maka lulus" ≡ "Jika tidak lulus, maka tidak rajin" ≡ "Tidak rajin atau lulus".</p>
+    </div>
+    <div class="card">
+      <h2>Negasi (ingkaran)</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Pernyataan</th><th>Negasinya</th></tr>
+        <tr><td>p dan q</td><td>~p <b>atau</b> ~q</td></tr>
+        <tr><td>p atau q</td><td>~p <b>dan</b> ~q</td></tr>
+        <tr><td>jika p maka q</td><td>p <b>dan</b> ~q</td></tr>
+        <tr><td>Semua A adalah B</td><td><b>Ada/Sebagian</b> A <b>bukan</b> B</td></tr>
+        <tr><td>Ada/Sebagian A adalah B</td><td>Tidak ada A yang B</td></tr>
+      </table></div>
+      <div class="callout warn"><p>Negasi itu <b>membalik</b>: dan↔atau, semua↔ada. Negasi "jika p maka q" <b>tidak</b> mengandung kata "jika". Opsi yang masih memakai "jika" pasti salah.</p></div>
+    </div>
+    <div class="card">
+      <h2>Silogisme kategoris</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Premis 1</th><th>Premis 2</th><th>Kesimpulan</th></tr>
+        <tr><td>Semua A adalah B</td><td>Semua B adalah C</td><td>Semua A adalah C</td></tr>
+        <tr><td>Semua A adalah B</td><td>Sebagian C adalah A</td><td>Sebagian C adalah B</td></tr>
+        <tr><td>Semua A adalah B</td><td>Tidak ada B yang C</td><td>Tidak ada A yang C</td></tr>
+        <tr><td>Tidak ada A yang B</td><td>Sebagian C adalah A</td><td>Sebagian C bukan B</td></tr>
+        <tr><td>Sebagian …</td><td>Sebagian …</td><td class="bad-text">❌ tidak bisa disimpulkan</td></tr>
+        <tr><td>Semua A adalah B</td><td>Sebagian B adalah C</td><td class="bad-text">❌ tidak bisa simpulkan A–C</td></tr>
+      </table></div>
+      <h3>Trik diagram lingkaran (Venn)</h3>
+      <div class="grid g3 center">
+        <div><svg class="fig" viewBox="0 0 160 110" width="160" height="110" style="margin:auto;color:var(--ink)"><circle cx="80" cy="55" r="50" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="80" cy="62" r="24" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/><text x="80" y="66" text-anchor="middle" font-size="14" fill="currentColor">A</text><text x="80" y="24" text-anchor="middle" font-size="14" fill="currentColor">B</text></svg><div class="small"><b>Semua A adalah B</b><br>A di dalam B</div></div>
+        <div><svg class="fig" viewBox="0 0 160 110" width="160" height="110" style="margin:auto;color:var(--ink)"><circle cx="45" cy="55" r="34" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/><circle cx="118" cy="55" r="34" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="45" y="60" text-anchor="middle" font-size="14" fill="currentColor">A</text><text x="118" y="60" text-anchor="middle" font-size="14" fill="currentColor">B</text></svg><div class="small"><b>Tidak ada A yang B</b><br>terpisah</div></div>
+        <div><svg class="fig" viewBox="0 0 160 110" width="160" height="110" style="margin:auto;color:var(--ink)"><circle cx="60" cy="55" r="38" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/><circle cx="102" cy="55" r="38" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="45" y="60" text-anchor="middle" font-size="14" fill="currentColor">A</text><text x="118" y="60" text-anchor="middle" font-size="14" fill="currentColor">B</text></svg><div class="small"><b>Sebagian A adalah B</b><br>beririsan</div></div>
+      </div>
+      <p>Gambar lingkarannya, lalu cek setiap opsi: <b>apakah PASTI benar di semua kemungkinan gambar?</b> "Sebagian" = paling sedikit satu (bisa juga semuanya).</p>
+    </div>
+  </div>
+
+  <div data-tabpanel="induk" hidden>
+    <div class="card">
+      <h2>Penalaran induktif</h2>
+      <p>Menarik kesimpulan <b>paling mungkin</b> dari data/fakta khusus.</p>
+      <h3>Bentuk soal</h3>
+      <ol class="steps">
+        <li><b>Generalisasi:</b> "Dari data berikut, kesimpulan yang paling tepat…"</li>
+        <li><b>Sebab-akibat:</b> "Yang paling mungkin menjadi penyebab…"</li>
+        <li><b>Memperkuat / memperlemah</b> argumen</li>
+        <li><b>Analogi induktif:</b> membandingkan dua kasus yang mirip</li>
+      </ol>
+      <h3>Trik</h3>
+      <ul>
+        <li>Kesimpulan yang benar <b>tidak melampaui data</b>. Data 3 kecamatan → jangan pilih "seluruh Indonesia".</li>
+        <li>Waspadai kata absolut: <b>pasti, semua, selalu, tidak pernah, satu-satunya</b>.</li>
+        <li>Kata yang sering ada di jawaban benar: <b>cenderung, kemungkinan besar, sebagian, berpengaruh</b>.</li>
+        <li><b>Memperlemah</b> = opsi yang menunjukkan <b>penyebab lain</b> atau data tidak mewakili.</li>
+        <li><b>Memperkuat</b> = opsi yang <b>menutup penyebab lain</b> atau menambah bukti searah.</li>
+      </ul>
+      <div class="callout"><p><i>"Sejak e-office dipakai, waktu proses surat turun dari 5 hari menjadi 2 hari. Jadi e-office penyebabnya."</i></p><p>Memperlemah: <b>"Pada periode yang sama jumlah surat masuk turun setengahnya."</b> → ada penyebab lain.</p></div>
+    </div>
+  </div>
+
+  <div data-tabpanel="anal" hidden>
+    <div class="card">
+      <h2>Analitis (posisi, urutan, jadwal)</h2>
+      <p>Paling makan waktu, kerjakan di <b>putaran 2</b> kecuali kasusnya pendek.</p>
+      <div class="table-wrap"><table>
+        <tr><th>Tipe</th><th>Alat bantu</th></tr>
+        <tr><td>Duduk berjajar</td><td>Kotak bernomor 1–n, kiri → kanan</td></tr>
+        <tr><td>Duduk melingkar</td><td>Gambar lingkaran. Menghadap ke pusat: "kanan" = berlawanan arah jarum jam</td></tr>
+        <tr><td>Urutan (tinggi, cepat, umur)</td><td>Rantai dengan tanda &gt;</td></tr>
+        <tr><td>Jadwal (hari/shift)</td><td>Tabel nama × hari, isi centang/silang</td></tr>
+      </table></div>
+      <h3>Langkah</h3>
+      <ol class="steps">
+        <li>Tulis informasi <b>pasti</b> dulu (misal "C di tengah").</li>
+        <li>Lalu informasi <b>relatif</b> (A tepat di kiri C).</li>
+        <li>Terakhir informasi <b>negatif</b> (E tidak di ujung) untuk eliminasi.</li>
+        <li>Masih ada 2 kemungkinan? <b>Cek opsi</b>, sering sudah cukup untuk memilih.</li>
+      </ol>
+      <pre class="teks">Rina &gt; Sari, Sari &gt; Tono &gt; Umi, Vina &gt; Rina
+→  Vina &gt; Rina &gt; Sari &gt; Tono &gt; Umi</pre>
+    </div>
+  </div>
+
+  <div data-tabpanel="analogi" hidden>
+    <div class="card">
+      <h2>Analogi kata</h2>
+      <p>Buat <b>kalimat penghubung</b> dari pasangan pertama, lalu uji ke tiap opsi.</p>
+      <div class="callout"><p>PETANI : CANGKUL → "Petani bekerja <b>menggunakan</b> cangkul"<br>PENJAHIT : ? → "Penjahit bekerja menggunakan <b>jarum</b>" ✅ (bukan <i>kain</i>, karena kain itu bahan)</p></div>
+      <p>Hubungan yang sering muncul: sinonim, antonim, alat–pekerja, bahan–hasil, bagian–keseluruhan, sebab–akibat, tempat–profesi, tingkatan (hangat : panas), golongan (mawar : bunga).</p>
+    </div>
+  </div>
+  <div class="btn-row"><a class="btn primary" href="#/jenis?g=silogisme">🎯 Latihan silogisme</a><a class="btn" href="#/jenis?g=induktif">Penalaran induktif</a><a class="btn" href="#/jenis?g=analitis">Analitis</a><a class="btn" href="#/jenis?g=analogiKata">Analogi kata</a></div>
+</section>
+
+<!-- ================================================= NUMERIK -->
+<section data-page="numerik" hidden>
+  <div class="page-head"><h1>🔢 Materi TIU Numerik</h1><p class="muted">Bagian terbanyak (±15 soal). Kuasai ini dan passing grade TIU hampir aman. Yang perlu dilatih: <b>kecepatan</b>.</p></div>
+  <div class="tabs" data-tabs="numerik">
+    <button data-tab="hitung" class="active">Berhitung</button>
+    <button data-tab="deret">Deret</button>
+    <button data-tab="pk">Perb. kuantitatif</button>
+    <button data-tab="banding">Senilai & tidak senilai</button>
+    <button data-tab="cerita">Soal cerita</button>
+    <button data-tab="geo">Geometri</button>
+    <button data-tab="peluang">Peluang</button>
+    <button data-tab="kd">Kecukupan data</button>
+  </div>
+
+  <div data-tabpanel="hitung">
+    <div class="card">
+      <h2>Hafalan wajib</h2>
+      <h3>Pecahan ↔ persen</h3>
+      <div class="kv">
+        <div>1/2 = 50%</div><div>1/3 = 33,33%</div><div>2/3 = 66,67%</div><div>1/4 = 25%</div>
+        <div>3/4 = 75%</div><div>1/5 = 20%</div><div>1/6 = 16,67%</div><div>1/7 ≈ 14,29%</div>
+        <div>1/8 = 12,5%</div><div>3/8 = 37,5%</div><div>5/8 = 62,5%</div><div>7/8 = 87,5%</div>
+        <div>1/9 = 11,11%</div><div>1/12 = 8,33%</div><div>1/16 = 6,25%</div><div>1/20 = 5%</div>
+      </div>
+      <h3>Kuadrat 11–30</h3>
+      <div class="kv" id="kuadratList"></div>
+      <h3>Kubik & pangkat</h3>
+      <div class="kv">
+        <div>2³ = 8</div><div>3³ = 27</div><div>4³ = 64</div><div>5³ = 125</div><div>6³ = 216</div>
+        <div>7³ = 343</div><div>8³ = 512</div><div>9³ = 729</div><div>10³ = 1000</div>
+        <div>2¹⁰ = 1024</div><div>3⁵ = 243</div><div>3⁶ = 729</div>
+      </div>
+      <p style="margin-top:12px"><a class="btn sm primary" href="#/drill">⚡ Latih hafalan di Hitung Cepat</a></p>
+    </div>
+    <div class="card">
+      <h2>Trik perkalian</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Trik</th><th>Cara</th><th>Contoh</th></tr>
+        <tr><td>× 5</td><td>× 10 lalu ÷ 2</td><td>68 × 5 = 680 ÷ 2 = <b>340</b></td></tr>
+        <tr><td>× 25</td><td>× 100 lalu ÷ 4</td><td>36 × 25 = 3600 ÷ 4 = <b>900</b></td></tr>
+        <tr><td>× 125</td><td>× 1000 lalu ÷ 8</td><td>48 × 125 = 48000 ÷ 8 = <b>6000</b></td></tr>
+        <tr><td>× 99</td><td>× 100 − n</td><td>47 × 99 = 4700 − 47 = <b>4653</b></td></tr>
+        <tr><td>× 11 (2 digit)</td><td>a | a+b | b</td><td>43 × 11 = 4|7|3 = <b>473</b></td></tr>
+        <tr><td>Kuadrat akhiran 5</td><td>n × (n+1), tempel 25</td><td>75² → 7×8 = 56 → <b>5625</b></td></tr>
+        <tr><td>Dekat 100 (bawah)</td><td>kurangi silang | kali selisih</td><td>97 × 96 → 93 | 12 → <b>9312</b></td></tr>
+        <tr><td>Selisih kuadrat</td><td>a² − b² = (a+b)(a−b)</td><td>65² − 35² = 100 × 30 = <b>3000</b></td></tr>
+        <tr><td>Mengapit</td><td>(a+b)(a−b) = a² − b²</td><td>52 × 48 = 2500 − 4 = <b>2496</b></td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <h2>Pecahan & desimal</h2>
+      <ul>
+        <li>Pecahan campuran → biasa: 2 1/3 = (2 × 3 + 1)/3 = 7/3.</li>
+        <li>Jumlah pecahan: samakan penyebut pakai KPK. 1/4 + 1/6 = 3/12 + 2/12 = 5/12.</li>
+        <li>Bagi pecahan = kali kebalikan: 3/4 ÷ 1/2 = 3/4 × 2 = 3/2 = 1 1/2.</li>
+        <li><b>a% dari b = b% dari a</b> → 16% × 25 = 25% × 16 = <b>4</b>.</li>
+        <li>0,125 = 1/8 · 0,375 = 3/8 · bagi 0,25 = kali 4 · bagi 0,125 = kali 8.</li>
+        <li>√144 = 12 · √0,0144 = 0,12 (angka di belakang koma dibagi dua).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div data-tabpanel="deret" hidden>
+    <div class="card">
+      <h2>Urutan cek deret (≤ 30 detik)</h2>
+      <ol class="steps">
+        <li><b>Selisih tingkat 1</b> (+/−). Tidak tetap? →</li>
+        <li><b>Selisih tingkat 2</b> (selisih dari selisih).</li>
+        <li><b>Rasio</b> (× / ÷), apalagi kalau angka naik cepat.</li>
+        <li><b>Deret loncat:</b> pisahkan suku ganjil & genap.</li>
+        <li><b>Kombinasi:</b> ×2+1, ×3−1, n²+1, n³−1.</li>
+        <li><b>Fibonacci:</b> suku = jumlah 2 suku sebelumnya.</li>
+        <li><b>Deret pecahan:</b> cari pola pembilang dan penyebut terpisah.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>Contoh pola <span class="small muted">(klik untuk lihat jawaban)</span></h2>
+      <details><summary>3, 5, 9, 15, 23, …</summary>Selisih +2, +4, +6, +8 → <b>33</b></details>
+      <details><summary>1, 3, 7, 15, 31, …</summary>×2 + 1 → <b>63</b></details>
+      <details><summary>2, 6, 12, 20, 30, …</summary>n × (n+1) → 6 × 7 = <b>42</b></details>
+      <details><summary>2, 10, 4, 15, 8, 20, 16, …</summary>Loncat: ganjil ×2 (2, 4, 8, 16), genap +5 (10, 15, 20) → <b>25</b></details>
+      <details><summary>1/2, 3/5, 5/8, 7/11, …</summary>Pembilang +2, penyebut +3 → <b>9/14</b></details>
+      <details><summary>2, 5, 10, 17, 26, …</summary>n² + 1 → 6² + 1 = <b>37</b></details>
+    </div>
+    <div class="card">
+      <h2>Deret huruf</h2>
+      <div class="kv" id="hurufList"></div>
+      <div class="callout" style="margin-top:12px"><p>Jembatan keledai: <b>E-J-O-T-Y</b> = 5-10-15-20-25. Lewat Z? kurangi 26 (28 → B).</p></div>
+    </div>
+  </div>
+
+  <div data-tabpanel="pk" hidden>
+    <div class="card">
+      <h2>Perbandingan kuantitatif</h2>
+      <p>Bandingkan <b>P</b> dan <b>Q</b>: P &gt; Q, P &lt; Q, P = Q, atau <b>tidak dapat ditentukan</b>.</p>
+      <ul>
+        <li><b>Jangan hitung penuh</b> kalau bisa dibandingkan langsung. P = 15% × 60, Q = 60% × 15 → sama.</li>
+        <li>Ada variabel? Uji beberapa nilai: <b>positif, negatif, 0, pecahan</b>.</li>
+        <li>x² = 49 → x bisa <b>+7 atau −7</b>, jadi sering "tidak dapat ditentukan".</li>
+        <li>Pecahan: kali silang. 7/9 vs 8/11 → 77 vs 72 → 7/9 lebih besar.</li>
+        <li>Tulis P dan Q dalam <b>bentuk yang sama</b> (pecahan/desimal/pangkat).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div data-tabpanel="banding" hidden>
+    <div class="card">
+      <h2>Perbandingan senilai vs tidak senilai (berbalik nilai)</h2>
+      <div class="grid g2">
+        <div class="sub-card"><h3>📈 Senilai</h3><p>Satu naik, yang lain <b>ikut naik</b>.</p><p>Contoh: banyak kue ↔ tepung, jarak ↔ bensin, jumlah barang ↔ harga.</p><p class="formula">a₁ : b₁ = a₂ : b₂</p><p class="small">5 kue butuh 250 g → 8 kue butuh 8/5 × 250 = <b>400 g</b>.</p></div>
+        <div class="sub-card"><h3>📉 Tidak senilai (berbalik nilai)</h3><p>Satu naik, yang lain <b>turun</b>.</p><p>Contoh: pekerja ↔ hari, kecepatan ↔ waktu, ternak ↔ lama pakan habis.</p><p class="formula">a₁ × b₁ = a₂ × b₂</p><p class="small">12 orang 10 hari → 15 orang: 12 × 10 ÷ 15 = <b>8 hari</b>.</p></div>
+      </div>
+      <div class="callout"><p><b>Cara cepat membedakan:</b> tanya "kalau yang satu ditambah, yang lain bertambah atau berkurang?" Bertambah → senilai (bagi lalu kali). Berkurang → berbalik nilai (kali lalu bagi).</p></div>
+      <h3>Skala, campuran & bertingkat</h3>
+      <ul>
+        <li><b>Skala</b> 1 : 2.000.000 → coret 5 nol → 1 cm = 20 km.</li>
+        <li><b>Campuran larutan:</b> zat terlarut tetap. 20 L kadar 30% ditambah air jadi kadar 20% → total 30% × 20 ÷ 20% = 30 L, air ditambah 10 L.</li>
+        <li><b>Bertingkat:</b> A : B = 2 : 3 dan B : C = 4 : 5 → samakan B (KPK 3 & 4 = 12) → A : B : C = 8 : 12 : 15.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div data-tabpanel="cerita" hidden>
+    <div class="grid g2">
+      <div class="card"><h3>🚗 Kecepatan</h3><ul>
+        <li>S = v × t</li>
+        <li><b>Berpapasan:</b> t = jarak ÷ (v₁ + v₂)</li>
+        <li><b>Menyusul:</b> t = selisih jarak ÷ (v₂ − v₁)</li>
+        <li><b>Rata-rata pergi-pulang</b> = 2v₁v₂ ÷ (v₁ + v₂)</li></ul></div>
+      <div class="card"><h3>👷 Pekerjaan</h3><ul>
+        <li>Dua orang: <b>T = ab ÷ (a + b)</b></li>
+        <li>Banyak orang: 1/T = 1/a + 1/b + 1/c</li>
+        <li>Pekerja × hari = tetap (berbalik nilai)</li></ul></div>
+      <div class="card"><h3>🏷️ Untung, diskon, bunga</h3><ul>
+        <li>Untung % = untung ÷ <b>modal</b> × 100%</li>
+        <li>Diskon a% lalu b% = <b>a + b − ab/100</b> (20% + 10% = 28%)</li>
+        <li>Bunga tunggal = M × p% × n (n dalam tahun)</li></ul></div>
+      <div class="card"><h3>📊 Rata-rata & rasio</h3><ul>
+        <li>Total = rata-rata × banyak data</li>
+        <li>Data baru = (total baru − total lama) ÷ jumlah data baru</li>
+        <li>A : B = 3 : 5, selisih 60 rb → 1 bagian = 30 rb</li></ul></div>
+      <div class="card"><h3>⏱️ KPK, FPB & waktu</h3><ul>
+        <li><b>KPK</b> → "bersamaan lagi"; <b>FPB</b> → "dibagi sama banyak"</li>
+        <li>Hari ke-n: pakai sisa n ÷ 7</li>
+        <li>Sudut jam = |30 × jam − 5,5 × menit|</li>
+        <li>WIB → WITA +1 jam → WIT +2 jam</li></ul></div>
+      <div class="card"><h3>🔵 Himpunan & umur</h3><ul>
+        <li>n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</li>
+        <li>Tidak keduanya = total − n(A ∪ B)</li>
+        <li>Selisih umur dua orang <b>selalu tetap</b></li></ul></div>
+    </div>
+    <div class="callout"><p><b>Langkah umum:</b> tulis yang <b>ditanya</b> dulu → data singkat → rumus → hitung → cek ke opsi (atau substitusi opsi).</p></div>
+  </div>
+
+  <div data-tabpanel="geo" hidden>
+    <div class="card">
+      <h2>Geometri yang sering keluar</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Bangun</th><th>Keliling</th><th>Luas / Volume</th></tr>
+        <tr><td>Persegi (sisi s)</td><td>4s</td><td>s²</td></tr>
+        <tr><td>Persegi panjang</td><td>2(p + l)</td><td>p × l</td></tr>
+        <tr><td>Segitiga</td><td>a + b + c</td><td>½ × alas × tinggi</td></tr>
+        <tr><td>Lingkaran (π = 22/7)</td><td>2πr</td><td>πr²</td></tr>
+        <tr><td>Balok</td><td>—</td><td>p × l × t</td></tr>
+        <tr><td>Tabung</td><td>—</td><td>πr² × t</td></tr>
+      </table></div>
+      <ul>
+        <li><b>Tripel Pythagoras:</b> 3-4-5, 5-12-13, 8-15-17, 7-24-25, 20-21-29 (dan kelipatannya, misal 6-8-10).</li>
+        <li>r kelipatan 7 → coret dengan penyebut π = 22/7 dulu. r = 7: K = 44, L = 154.</li>
+        <li>1 liter = 1 dm³ = 1.000 cm³. 1 m³ = 1.000 liter.</li>
+        <li>Jumlah sudut segitiga 180°; jumlah sudut segi-n = (n − 2) × 180°.</li>
+        <li>Tiang di sekeliling (tertutup) = keliling ÷ jarak; di garis lurus = panjang ÷ jarak + 1.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div data-tabpanel="peluang" hidden>
+    <div class="card">
+      <h2>Peluang & kaidah pencacahan</h2>
+      <p class="formula">Peluang = banyak kejadian ÷ banyak semua kemungkinan</p>
+      <ul>
+        <li>1 dadu: 6 · 2 dadu: 36 · 1 koin: 2 · 3 koin: 8 · kartu bridge: 52.</li>
+        <li>"Paling sedikit satu" = 1 − peluang tidak sama sekali.</li>
+        <li>Frekuensi harapan = peluang × banyak percobaan.</li>
+      </ul>
+      <div class="table-wrap"><table>
+        <tr><th>Situasi</th><th>Rumus</th><th>Contoh</th></tr>
+        <tr><td>Semua orang disusun berbaris</td><td>n!</td><td>5 orang → 120</td></tr>
+        <tr><td>Jabatan berbeda (urutan penting)</td><td>P(n, r) = n!/(n − r)!</td><td>Ketua, sekretaris dari 6 → 30</td></tr>
+        <tr><td>Sekadar memilih (urutan tidak penting)</td><td>C(n, r) = n!/(r!(n − r)!)</td><td>Pilih 2 dari 5 → 10</td></tr>
+        <tr><td>Jabat tangan n orang</td><td>n(n − 1)/2</td><td>10 orang → 45</td></tr>
+        <tr><td>Huruf kembar (BUKU)</td><td>n!/k!</td><td>4!/2! = 12</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <div data-tabpanel="kd" hidden>
+    <div class="card">
+      <h2>Kecukupan data</h2>
+      <p>Soal berisi pertanyaan + dua pernyataan. Kamu <b>tidak perlu menghitung jawabannya</b>, cukup tentukan apakah datanya cukup.</p>
+      <div class="table-wrap"><table>
+        <tr><th>Opsi</th><th>Artinya</th></tr>
+        <tr><td><b>A</b></td><td>(1) saja cukup, (2) saja tidak cukup</td></tr>
+        <tr><td><b>B</b></td><td>(2) saja cukup, (1) saja tidak cukup</td></tr>
+        <tr><td><b>C</b></td><td>Harus digabung baru cukup</td></tr>
+        <tr><td><b>D</b></td><td>Masing-masing saja sudah cukup</td></tr>
+        <tr><td><b>E</b></td><td>Digabung pun tetap tidak cukup</td></tr>
+      </table></div>
+      <ol class="steps"><li>Cek (1) sendiri.</li><li>Cek (2) sendiri.</li><li>Kalau dua-duanya tidak cukup sendiri, baru gabungkan.</li></ol>
+      <div class="callout warn"><p>Satu persamaan dua variabel = tidak cukup. Dua persamaan yang satu hanya kelipatan yang lain (x + y = 5 dan 2x + 2y = 10) = <b>tetap tidak cukup</b>.</p></div>
+    </div>
+  </div>
+
+  <div class="btn-row"><a class="btn primary" href="#/jenis?g=deret">🎯 Latihan deret</a><a class="btn" href="#/jenis?g=berhitung">Berhitung</a><a class="btn" href="#/jenis?g=pk">Perb. kuantitatif</a><a class="btn" href="#/jenis?g=perbandingan">Senilai & tidak senilai</a><a class="btn" href="#/jenis?g=kecukupan">Kecukupan data</a><a class="btn" href="#/drill">⚡ Hitung Cepat</a></div>
+</section>
+
+<!-- ================================================= FIGURAL -->
+<section data-page="figural" hidden>
+  <div class="page-head"><h1>🔷 Materi TIU Figural</h1><p class="muted">Serial · Analogi · <b>Penalaran matriks</b> (menggantikan "ketidaksamaan")</p></div>
+  <div class="card">
+    <h2>Kunci utama: pecah gambar jadi elemen</h2>
+    <p>Jangan lihat gambar secara utuh. Cek <b>satu elemen dalam satu waktu</b>:</p>
+    <div class="table-wrap"><table>
+      <tr><th>Elemen</th><th>Yang diperhatikan</th></tr>
+      <tr><td>Posisi / rotasi</td><td>Berputar 45°, 90°, 180°? Searah atau berlawanan jarum jam?</td></tr>
+      <tr><td>Jumlah</td><td>Garis, titik, sisi, bangun bertambah/berkurang?</td></tr>
+      <tr><td>Warna / arsiran</td><td>Hitam ↔ putih bergantian? Bergeser?</td></tr>
+      <tr><td>Bentuk</td><td>Jumlah sisi bertambah (3 → 4 → 5)?</td></tr>
+      <tr><td>Pencerminan</td><td>Dicerminkan (≠ rotasi!)</td></tr>
+    </table></div>
+    <div class="callout warn"><p>Satu gambar bisa punya <b>2–3 pola sekaligus</b>. Cek tiap elemen terpisah lalu gabungkan.</p></div>
+  </div>
+  <div class="card">
+    <h2>A. Serial gambar</h2>
+    <p><b>Contoh:</b> panah berputar 45° searah jarum jam.</p>
+    <div data-fig="serial"></div>
+    <details><summary>Lihat jawaban</summary>Panah ke <b>bawah</b> (setelah kanan-bawah).</details>
+    <p style="margin-top:14px"><b>Contoh 2 pola sekaligus:</b> jumlah sisi +1 dan warna selang-seling.</p>
+    <div data-fig="serial2"></div>
+    <details><summary>Lihat jawaban</summary><b>Segienam hitam</b> (sisi 3 → 4 → 5 → 6, warna kosong-hitam-kosong-hitam).</details>
+  </div>
+  <div class="card">
+    <h2>B. Analogi gambar</h2>
+    <p>Format <b>A : B = C : ?</b> Cari perubahan A → B, lalu terapkan ke C.</p>
+    <div data-fig="analogi"></div>
+    <details><summary>Lihat jawaban</summary>Diputar 180° <b>dan</b> diwarnai → segitiga menghadap <b>kanan, hitam</b>.</details>
+    <div class="callout warn" style="margin-top:12px"><p><b>Jebakan:</b> rotasi 180° ≠ pencerminan untuk gambar yang tidak simetris.</p></div>
+  </div>
+  <div class="card">
+    <h2>C. Penalaran matriks</h2>
+    <div class="table-wrap"><table>
+      <tr><th>Pola</th><th>Ciri</th></tr>
+      <tr><td><b>Distribusi tiga</b> (latin square)</td><td>Tiap baris/kolom memuat 3 bentuk yang sama, urutan beda</td></tr>
+      <tr><td><b>Penjumlahan (OR)</b></td><td>Kolom 3 = gabungan kolom 1 + kolom 2</td></tr>
+      <tr><td><b>Pengurangan (XOR)</b></td><td>Garis yang sama di kolom 1 & 2 <b>hilang</b>, yang beda tetap</td></tr>
+      <tr><td><b>Irisan (AND)</b></td><td>Kolom 3 hanya bagian yang ada di <b>kedua</b> gambar</td></tr>
+      <tr><td><b>Progresi</b></td><td>Bertambah jumlah/ukuran/rotasi ke kanan atau ke bawah</td></tr>
+      <tr><td><b>Hitung elemen</b></td><td>Banyak titik: kolom 1 + kolom 2 = kolom 3</td></tr>
+    </table></div>
+    <ol class="steps"><li>Cek <b>baris 1</b>, tebak polanya.</li><li>Uji di <b>baris 2</b>.</li><li>Terapkan ke <b>baris 3</b>.</li><li>Tidak cocok per baris? Coba per <b>kolom</b>, lalu <b>diagonal</b>.</li></ol>
+    <div class="grid g2">
+      <div><p><b>Contoh latin square</b></p><div data-fig="latin"></div><details><summary>Lihat jawaban</summary><b>Segitiga</b>: tiap baris & kolom berisi lingkaran, segitiga, persegi.</details></div>
+      <div><p><b>Contoh XOR</b></p><div data-fig="xor"></div><details><summary>Lihat jawaban</summary><b>Tanda plus</b>: garis miring ada di kedua gambar → hilang.</details></div>
+    </div>
+  </div>
+  <div class="btn-row"><a class="btn primary" href="#/jenis?g=matriks">🎯 Latihan penalaran matriks</a><a class="btn" href="#/jenis?g=serial">Serial</a><a class="btn" href="#/jenis?g=analogiGambar">Analogi</a><a class="btn" href="#/jenis?g=ketidaksamaan">Ketidaksamaan</a></div>
+</section>
+
+<!-- ================================================= HALAMAN DINAMIS -->
+<section data-page="latihan" hidden><div id="quizRoot"></div></section>
+<section data-page="jenis" hidden><div id="jenisRoot"></div></section>
+<section data-page="tryout" hidden><div id="tryoutRoot"></div></section>
+<section data-page="ujian" hidden><div id="ujianRoot"></div></section>
+<section data-page="riwayat" hidden><div id="riwayatRoot"></div></section>
+
+<section data-page="kalkulator" hidden>
+  <div class="page-head"><h1>🧮 Kalkulator Skor SKD</h1><p class="muted">Masukkan jumlah benar TWK & TIU dan skor TKP dari tryout-mu.</p></div>
+  <div class="card">
+    <div class="grid g4">
+      <div class="field"><label for="cTwk">TWK: jumlah benar (0–30)</label><input type="number" id="cTwk" min="0" max="30" value="20"></div>
+      <div class="field"><label for="cTiu">TIU: jumlah benar (0–35)</label><input type="number" id="cTiu" min="0" max="35" value="24"></div>
+      <div class="field"><label for="cTkp">TKP: skor (45–225)</label><input type="number" id="cTkp" min="45" max="225" value="180"></div>
+      <div class="field"><label for="cTarget">Target total (opsional)</label><input type="number" id="cTarget" min="0" max="550" placeholder="mis. 400"></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px"><button class="btn sm" id="cFromTo" type="button">↙️ Isi TIU dari tryout terakhir</button></div>
+    <div id="calcOut" style="margin-top:14px"></div>
+  </div>
+  <div class="card small">
+    <b>Catatan:</b> passing grade umum TWK 65, TIU 80, TKP 166. Beberapa kategori khusus (misalnya disabilitas atau formasi tertentu) memakai ambang berbeda. Cek pengumuman resmi instansimu.
+  </div>
+</section>
+
+<section data-page="drill" hidden>
+  <div class="page-head"><h1>⚡ Hitung Cepat</h1><p class="muted">Latih hafalan & trik berhitung sampai refleks. Target: <b>≤ 5 detik</b> per soal.</p></div>
+  <div id="drillRoot"></div>
+</section>
+
+<section data-page="log" hidden>
+  <div class="page-head"><h1>📒 Log Kesalahan</h1><p class="muted">Soal yang salah masuk otomatis. Isi <b>jenis kesalahan</b> & catatan, lalu ulangi menjelang ujian.</p></div>
+  <div class="card small"><b>Jenis:</b> <b>K</b> = konsep belum paham · <b>H</b> = salah hitung/kurang teliti · <b>W</b> = kehabisan waktu · <b>J</b> = kena jebakan</div>
+  <div id="logRoot"></div>
+</section>
+
+    </main>
+    <footer class="foot">Latihan TIU · dibuat untuk teman-teman pejuang CPNS · soal dibuat otomatis, bukan soal asli BKN</footer>
+  </div>
+</div>
+
+<!-- navigasi bawah (HP & tablet) -->
+<nav class="bottom-nav" id="bottomNav">
+  <a href="#/beranda" data-nav="beranda"><span>🏠</span>Beranda</a>
+  <a href="#/jenis" data-nav="jenis"><span>🎯</span>Latihan</a>
+  <a href="#/tryout" data-nav="tryout"><span>🏁</span>Tryout</a>
+  <a href="#/riwayat" data-nav="riwayat"><span>📈</span>Riwayat</a>
+  <a href="#/trik" data-nav="trik"><span>💡</span>Trik</a>
+</nav>
+
+<script src="js/math.js"></script>
+<script src="js/figur.js"></script>
+<script src="js/soal-data.js"></script>
+<script src="js/gen-core.js"></script>
+<script src="js/gen-numerik.js"></script>
+<script src="js/gen-tambahan.js"></script>
+<script src="js/gen-verbal.js"></script>
+<script src="js/gen-figural.js"></script>
+<script src="js/trik.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
