@@ -110,25 +110,40 @@
   const qCache = new Map();
   function getQ(ref) {
     if (!ref) return null;
-    const k = ref.set != null ? "s:" + ref.set + ":" + ref.i : "g:" + ref.g + ":" + ref.s;
+    const k = ref.set != null ? "s:" + ref.set + ":" + ref.i : "g:" + ref.g + ":" + ref.s + ":" + (ref.v || 1);
     if (qCache.has(k)) return qCache.get(k);
     let q = null;
     try {
       if (ref.set != null) { const s = getSet(ref.set); q = s ? s.soal[ref.i] : null; }
-      else q = GEN.make(ref.g, ref.s);
+      else q = GEN.make(ref.g, ref.s, ref.v);
     } catch (e) { console.warn(e); q = null; }
     if (q) qCache.set(k, q);
     return q;
   }
+  // ---------- Anti soal berulang ----------
+  // Sidik jari soal yang pernah keluar disimpan (maks. 5.000 terakhir) supaya
+  // latihan & tryout berikutnya mengutamakan soal yang belum pernah dilihat.
+  const qHash = q => { let h = 5381; const s = q.t + "|" + q.o.join("|"); for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+  let seenSet = null;
+  const seenGet = () => (seenSet || (seenSet = new Set(store.get("seen", []))));
+  function seenAdd(refs) {
+    const S = seenGet(), arr = store.get("seen", []);
+    refs.forEach(r => { if (r.set != null) return; const q = getQ(r); if (!q) return; const h = qHash(q); if (!S.has(h)) { S.add(h); arr.push(h); } });
+    const keep = arr.slice(-5000); store.set("seen", keep); seenSet = new Set(keep);
+  }
   function buildRefs(type, n, seen = new Set()) {
-    const refs = [];
-    let tries = 0;
-    while (refs.length < n && tries < n * 20) {
+    const refs = [], S = seenGet(), subN = {};
+    const maxSub = Math.max(2, Math.ceil(n * 0.35));
+    let tries = 0, prevSub = null;
+    while (refs.length < n && tries < n * 40) {
       tries++;
-      const ref = { g: type, s: GEN.newSeed() };
+      const ref = { g: type, s: GEN.newSeed(), v: GEN.VER };
       const q = getQ(ref);
       if (!q || seen.has(q.t)) continue;
-      seen.add(q.t); refs.push(ref);
+      // kalau sulit dipenuhi, syaratnya dilonggarkan bertahap
+      if (tries <= n * 25 && S.has(qHash(q))) continue; // pernah keluar sebelumnya
+      if (tries <= n * 8 && n > 2 && (q.sub === prevSub || (subN[q.sub] || 0) >= maxSub)) continue; // ragam sub-jenis
+      seen.add(q.t); refs.push(ref); prevSub = q.sub; subN[q.sub] = (subN[q.sub] || 0) + 1;
     }
     return refs;
   }
@@ -137,7 +152,7 @@
   // kelompok jenis soal
   const GRUP = [
     { kat: "verbal", nama: "Verbal", ic: "💬", types: ["silogisme", "induktif", "analitis", "analogiKata"] },
-    { kat: "numerik", nama: "Numerik", ic: "🔢", types: ["deret", "deretHuruf", "berhitung", "pecahan", "pk", "aljabar", "cerita", "perbandingan", "geometri", "peluang", "waktu", "tabel", "kecukupan"] },
+    { kat: "numerik", nama: "Numerik", ic: "🔢", types: ["deret", "deretTabel", "deretHuruf", "berhitung", "pecahan", "pk", "aljabar", "cerita", "perbandingan", "geometri", "peluang", "waktu", "tabel", "kecukupan"] },
     { kat: "figural", nama: "Figural", ic: "🔷", types: ["serial", "analogiGambar", "matriks", "ketidaksamaan"] },
   ];
   const CADANGAN = new Set(["analogiKata", "ketidaksamaan"]);
@@ -145,7 +160,7 @@
 
   // ---------- komposisi tryout ----------
   const BP35 = [["silogisme", 4], ["induktif", 3], ["analitis", 3],
-    ["berhitung", 2], ["deret", 2], ["deretHuruf", 1], ["pk", 2], ["aljabar", 1], ["cerita", 2], ["perbandingan", 1], ["geometri", 1], ["peluang", 1], ["tabel", 1], ["kecukupan", 1],
+    ["berhitung", 2], ["deret", 1], ["deretTabel", 1], ["deretHuruf", 1], ["pk", 2], ["aljabar", 1], ["cerita", 2], ["perbandingan", 1], ["geometri", 1], ["peluang", 1], ["tabel", 1], ["kecukupan", 1],
     ["serial", 3], ["analogiGambar", 3], ["matriks", 4]];
   const EXTRA = [["pecahan", 1], ["waktu", 1]];
   function compose(n, kats = ["verbal", "numerik", "figural"], cadangan = false) {
@@ -277,6 +292,7 @@
         startAt: now, endAt: o.menit ? now + Math.round(o.menit * 60000) : null, instant: !!o.instant };
       Ink.reset(); Ink.on = false; this.showTrik = false;
       this.resultId = null; this.save(); this.startTimer();
+      try { seenAdd(o.refs); } catch (e) { console.warn(e); }
       if (currentPage === "ujian") route(); else location.hash = "#/ujian";
       return true;
     },
@@ -450,6 +466,7 @@
           <div class="result-info">
             <div class="kv2"><span>Benar</span><b>${a.benar} / ${a.total} (${pct(a.benar, a.total)}%)</b></div>
             <div class="kv2"><span>Skor TIU</span><b>${sk}</b></div>
+            <div class="kv2"><span>Rincian bobot</span><b class="small">${a.benar} benar × 5 = ${sk} · ${a.total - a.benar - a.ans.filter(x => x === null).length} salah × 0 · ${a.ans.filter(x => x === null).length} kosong × 0</b></div>
             ${a.total !== 35 ? `<div class="kv2"><span>Setara skala 35 soal</span><b>${eq} / 175</b></div>` : ""}
             <div class="kv2"><span>Passing grade · target</span><b>80 · ${tg}</b></div>
             <div class="kats">${kats}</div>
@@ -551,7 +568,7 @@
       const closeBox = () => { box.hidden = true; box.innerHTML = ""; document.body.classList.remove("modal-open"); };
       box.addEventListener("click", e => { if (e.target === box) closeBox(); });
       $$("[data-peek]", root).forEach(b => b.addEventListener("click", () => {
-        const t = b.dataset.peek, q = getQ({ g: t, s: GEN.newSeed() });
+        const t = b.dataset.peek, q = getQ({ g: t, s: GEN.newSeed(), v: GEN.VER });
         openBox(`<div class="modal-head"><h3>Contoh: ${esc(typeName(t))}</h3><button class="icon-btn" data-close aria-label="Tutup">✕</button></div>
           <div class="q-text">${M(q.t)}</div>${opsiHTML(q, j => `class="${LETTERS[j] === q.k ? "correct" : ""}" tabindex="-1"`)}
           <details><summary>Lihat pembahasan (kunci ${q.k})</summary><div class="bahas">${M(q.b)}</div></details>
@@ -581,6 +598,7 @@
       root.innerHTML = `
         <div class="page-head"><h1>🏁 Tryout TIU</h1>
         <p class="muted">Simulasi TIU dengan timer seperti CAT BKN. Paket soal dibuat baru setiap kali mulai, komposisinya mengikuti kisi-kisi. Di akhir kamu dapat skor, pembahasan, dan analisis per jenis soal.</p></div>
+        <div class="callout"><p><b>Bobot nilai sama dengan SKD CPNS (TIU):</b> jawaban benar <b>+5</b>, salah <b>0</b>, tidak dijawab <b>0</b> (tidak ada pengurangan nilai). 35 soal → skor maksimal <b>175</b>, passing grade <b>80</b> (minimal 16 benar). Jadi jangan biarkan soal kosong: kalau ragu, tetap pilih jawaban.</p></div>
         <div class="grid g3">
           <div class="card mode-card featured">
             <span class="pill new">Standar SKD</span>
@@ -648,6 +666,18 @@
   // =========================================================
   // PAKET SOAL TETAP
   // =========================================================
+  // Paket Tryout Bersama: 35 soal dengan seed tetap (komposisi kisi-kisi, generator versi 2),
+  // jadi semua orang yang membuka paket nomor sama mendapat soal yang persis sama.
+  const PB_N = 12, PB_VER = 2;
+  function pbRefs(p) {
+    const seen = new Set(); let k = 0;
+    return BP35.flatMap(([t, n]) => Array.from({ length: n }, () => {
+      let s = (Math.imul(p, 2654435761) ^ Math.imul(++k, 40503) ^ 0x9e3779b9) >>> 0, q;
+      for (let i = 0; i < 50; i++) { q = getQ({ g: t, s, v: PB_VER }); if (q && !seen.has(q.t)) break; s = (s + 1) >>> 0; }
+      if (q) seen.add(q.t);
+      return { g: t, s, v: PB_VER };
+    }));
+  }
   const Paket = {
     render() {
       const att = store.get("attempts", []);
@@ -660,13 +690,23 @@
           <button class="btn primary" data-start="${s.id}">Mulai →</button></div>`;
       }).join("");
       $("#quizRoot").innerHTML = `
-        <div class="page-head"><h1>📦 Paket Soal Tetap</h1>
+        <div class="page-head"><h1>📦 Paket Soal Tetap & Tryout Bersama</h1>
         <p class="muted">Soalnya selalu sama, cocok untuk mengukur kemajuan (bandingkan skor pertama dan berikutnya). Untuk soal yang selalu baru, pakai <a href="#/jenis">Latihan per Jenis</a> atau <a href="#/tryout">Tryout</a>.</p></div>
         <div class="grid g2">${cards}</div>
-        <div class="card"><h3>Riwayat</h3>${historyTable(a => a.kind === "paket", 15)}</div>`;
+        <div class="card"><div class="card-head"><h3>🤝 Paket Tryout Bersama (35 soal · 45 menit)</h3></div>
+          <p class="muted small">Soal di setiap paket <b>selalu sama</b> di HP/laptop mana pun, jadi bisa dikerjakan bareng teman lalu bandingkan skor. Komposisi sesuai kisi-kisi TIU (10 verbal · 15 numerik · 10 figural), bobot benar +5, salah/kosong 0, maks 175.</p>
+          <div class="pb-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">${Array.from({ length: PB_N }, (_, i) => {
+            const id = "pb" + (i + 1), mine = att.filter(a => a.setId === id), best = mine.length ? Math.max(...mine.map(a => a.benar)) * 5 : null;
+            return `<button class="btn ${best === null ? "" : "ghost"}" data-pb="${i + 1}" style="flex-direction:column;align-items:flex-start;padding:10px 12px"><b>Paket ${String(i + 1).padStart(2, "0")}</b><span class="small muted">${best === null ? "belum dikerjakan" : `terbaik ${best}/175`}</span></button>`;
+          }).join("")}</div></div>
+        <div class="card"><h3>Riwayat</h3>${historyTable(a => a.kind === "paket" || /^pb\d/.test(a.setId || ""), 15)}</div>`;
       $$("[data-start]", $("#quizRoot")).forEach(b => b.addEventListener("click", () => {
         const s = getSet(b.dataset.start);
         Exam.start({ title: s.nama, kind: "paket", setId: s.id, refs: s.soal.map((_, i) => ({ set: s.id, i })), menit: s.menit, back: "#/latihan" });
+      }));
+      $$("[data-pb]", $("#quizRoot")).forEach(b => b.addEventListener("click", () => {
+        const p = Number(b.dataset.pb);
+        Exam.start({ title: `Tryout Bersama Paket ${String(p).padStart(2, "0")}`, kind: "tryout", setId: "pb" + p, refs: pbRefs(p), menit: 45, back: "#/latihan" });
       }));
       bindView($("#quizRoot"));
     },

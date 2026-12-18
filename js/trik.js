@@ -33,6 +33,12 @@ const TRIK = {
     cepat: ["Hafal kuadrat 1–30 dan kubik 1–10.", "Deret pecahan: pisahkan pola pembilang dan pola penyebut.", "Tanda tanya di tengah: cek dengan suku sebelum dan sesudahnya."],
     jebakan: ["Satu deret bisa punya 2 pola bergantian (+3, ×2, +3, ×2).", "Jangan berhenti di selisih tingkat 1 kalau selisihnya membentuk pola juga."],
   },
+  deretTabel: {
+    inti: "Cari aturan di satu baris/kolom yang lengkap, cocokkan di baris kedua, baru hitung x.",
+    langkah: ["Cek dulu arah polanya: per baris, per kolom, atau per kotak.", "Coba operasi sederhana dulu: tambah, kali, (a + b) × k, a × b ± k, a².", "Pastikan aturan berlaku di <b>semua</b> baris lengkap, baru terapkan ke baris yang ada x.", "Tabel Suku/Urutan & Nilai: cari beda = selisih nilai ÷ selisih urutan, lalu U<sub>n</sub> = beda × n + b."],
+    cepat: ["Tabel 4×4 yang tiap barisnya bertambah tetap: x = angka di kirinya + beda.", "Urutan loncat (2, 4, 7, 9): beda = (39 − 31) ÷ (9 − 7) = 4, bukan 8.", "Kolom X–Y: Y = mX + c; m = selisih Y ÷ selisih X."],
+    jebakan: ["Aturan yang cocok di baris 1 belum tentu cocok di baris 2: selalu cek dua baris.", "Jangan menulis deret sampai suku ke-50; pakai rumus U<sub>n</sub>."],
+  },
   deretHuruf: {
     inti: "Ubah huruf jadi angka, kerjakan seperti deret angka.",
     langkah: ["Tulis nomor urut huruf (A=1 … Z=26).", "Cari pola angkanya.", "Ubah kembali ke huruf."],

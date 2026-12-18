@@ -6,6 +6,10 @@
 const GEN = (() => {
   const TYPES = {};
   let rng = Math.random;
+  // Versi generator. Soal lama (tanpa v) tetap dibuat dengan versi 1 supaya
+  // riwayat & pembahasan lama tidak berubah; soal baru memakai versi terbaru.
+  const VER = 2;
+  let ver = VER;
 
   function mulberry32(a) {
     return function () {
@@ -121,13 +125,14 @@ const GEN = (() => {
     return { o: all.map(drawFn), k: L[all.indexOf(correct)] };
   }
 
-  const U = { rnd, ri, pick, chance, shuffle, sample, gcd, lcm, L, PK, PK_INFO, fmt, rp, sup, sgn, Fr, opts, numOpts, frOpts, figOpts };
+  const U = { ver: () => ver, rnd, ri, pick, chance, shuffle, sample, gcd, lcm, L, PK, PK_INFO, fmt, rp, sup, sgn, Fr, opts, numOpts, frOpts, figOpts };
 
   function reg(id, def) { TYPES[id] = Object.assign({ id }, def); }
 
-  function make(id, seed) {
+  function make(id, seed, v) {
     const def = TYPES[id];
     if (!def) return null;
+    ver = v || 1;
     let s = seed >>> 0;
     for (let tries = 0; tries < 80; tries++, s = (s + 7919) >>> 0) {
       rng = mulberry32(s);
@@ -143,5 +148,23 @@ const GEN = (() => {
 
   const newSeed = () => (Math.random() * 4294967295) >>> 0;
 
-  return { reg, make, types: TYPES, U, newSeed };
+  // Tambah variasi soal ke jenis yang sudah ada (hanya aktif di versi ≥ minVer,
+  // supaya seed lama tetap menghasilkan soal yang sama persis).
+  // w = bobot variasi baru relatif terhadap generator lama (1 = sama besar).
+  function extend(id, variants, minVer = 2) {
+    const def = TYPES[id];
+    if (!def) return;
+    const old = def.gen, list = variants.map(x => (typeof x === "function" ? { w: 1, f: x } : x));
+    def.gen = U2 => {
+      if (ver < minVer) return old(U2);
+      const tot = 1 + list.reduce((a, x) => a + x.w, 0);
+      let r = rnd() * tot;
+      if (r < 1) return old(U2);
+      r -= 1;
+      for (const x of list) { if (r < x.w) return x.f(U2); r -= x.w; }
+      return old(U2);
+    };
+  }
+
+  return { reg, make, extend, types: TYPES, U, newSeed, VER };
 })();
