@@ -35,14 +35,12 @@
   // ---------- Tema ----------
   function applyTheme(t) {
     document.documentElement.dataset.theme = t;
-    $("#themeBtn").textContent = t === "dark" ? "Mode terang" : "Mode gelap";
-    $("#themeBtn2").textContent = t === "dark" ? "Terang" : "Gelap";
+    const b = $("#themeBtn"); if (b) { b.setAttribute("aria-pressed", t === "dark"); b.title = t === "dark" ? "Ganti ke mode terang" : "Ganti ke mode gelap"; }
     const m = $('meta[name="theme-color"]'); if (m) m.content = t === "dark" ? "#121225" : "#fff8ee";
   }
   applyTheme(store.get("theme", window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
   const toggleTheme = () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; store.set("theme", t); applyTheme(t); };
   $("#themeBtn").addEventListener("click", toggleTheme);
-  $("#themeBtn2").addEventListener("click", toggleTheme);
 
   // ---------- Menu mobile/tablet ----------
   const sidebar = $("#sidebar");
